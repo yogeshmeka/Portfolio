@@ -1,6 +1,6 @@
 # Portfolio
 
-Source for my personal site: [portfolio-yogesh-9211.vercel.app](https://portfolio-yogesh-9211.vercel.app)
+Source for my personal site: [yogeshmeka.vercel.app](https://yogeshmeka.vercel.app)
 
 I am a data analyst in the Dallas–Fort Worth metroplex. The site covers four
 projects in full and five in brief, including one where the honest result was
