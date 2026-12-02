@@ -1,71 +1,41 @@
-# Portfolio
+# yogeshmeka.com portfolio
 
-Source for my personal site: [yogeshmeka.vercel.app](https://yogeshmeka.vercel.app)
-
-I am a data analyst in the Dallas–Fort Worth metroplex. The site covers four
-projects in full and five in brief, including one where the honest result was
-that the model did not work.
-
-## What is here
-
-A static site. No framework, no build step, no dependencies. `index.html` sits at
-the repository root, which is all Vercel needs.
+A static site. No build step, no dependencies, no framework. `index.html` is at the
+repository root, which is all Vercel needs.
 
 ```
-index.html              home: hero, approach, selected work, experience
-projects/               nine case studies, one page each
-assets/style.css        the whole stylesheet
-assets/app.js           strip loop, scroll reveals, counters, chart lightbox
-fonts/                  Instrument Sans, self-hosted, no third-party request
-img/                    chart exports and portrait, all WebP
+index.html                 the whole page
+assets/style.css
+assets/app.js              strip loop, sticky header, chart lightbox
+fonts/                     Instrument Sans, self-hosted (no Google Fonts request)
+img/                       chart exports and portrait, all WebP
 Yogesh_Meka_Resume.pdf
-vercel.json             clean URLs, long cache on static assets
+vercel.json                clean URLs and long cache on static assets
 ```
 
-Total page weight is about 450 KB.
+Total page weight is roughly 450 KB.
 
-## The charts are real
+## Deploying to Vercel
 
-Every chart on the site is an actual export from the notebook in the project it
-sits beside. Nothing is a stock image or a mock-up. The source repositories:
+1. Create a new GitHub repository, for example `portfolio`, and push these files to it
+   so that `index.html` sits at the top level.
+2. Go to vercel.com and sign in with GitHub.
+3. Choose **Add New** then **Project**, and import that repository.
+4. Leave every build setting on its default. Framework preset is **Other**, and both
+   the build command and the output directory stay empty. Vercel serves the files as
+   they are.
+5. Choose **Deploy**. The site is live in under a minute at `your-project.vercel.app`.
 
-| Project | Repository |
-| --- | --- |
-| Company RAG assistant | [Company-RAG-demo-RAG-pipeline](https://github.com/yogeshmeka/Company-RAG-demo-RAG-pipeline) |
-| Local multimodal RAG | [multimodal-rag-local](https://github.com/yogeshmeka/multimodal-rag-local) |
-| Social media and mental health | [social-media-mental-health-prediction](https://github.com/yogeshmeka/social-media-mental-health-prediction) |
-| Alzheimer's model post-mortem | [Alzheimer_s_Disease_and_Healthy_Aging_Project](https://github.com/yogeshmeka/Alzheimer_s_Disease_and_Healthy_Aging_Project) |
-| World Happiness analysis | [World-Happiness-Analysis-Dashboard](https://github.com/yogeshmeka/World-Happiness-Analysis-Dashboard) |
-| PedalProof | [PEDALProof-Bicycle_Accident_CloudStorage](https://github.com/yogeshmeka/PEDALProof-Bicycle_Accident_CloudStorage) |
-| Fraud, gold and wine models | [TCR-ML-PROJECT](https://github.com/yogeshmeka/TCR-ML-PROJECT) |
-| Hospital management database | [HospitalManagement-relational-database-project](https://github.com/yogeshmeka/HospitalManagement-relational-database-project) |
-| Local LLaMA agent | [LLAMA-AI-Agent](https://github.com/yogeshmeka/LLAMA-AI-Agent) |
+Every later push to the default branch redeploys automatically.
 
-## Running it locally
+## Pointing a custom domain at it
 
-The page self-hosts its font, and browsers block font loading over `file://`,
-so open it through a server rather than double-clicking `index.html`:
+In the Vercel project, open **Settings** then **Domains**, add the domain, and copy the
+DNS records Vercel shows into your registrar. A domain such as `yogeshmeka.com` on a CV
+reads better than a `vercel.app` subdomain.
 
-```bash
-python3 -m http.server 8000
-```
+## Editing the content
 
-Then visit `http://localhost:8000`.
-
-## Deploying
-
-Connected to Vercel. Any push to `main` redeploys automatically. There is nothing
-to configure: no build command, no output directory, framework preset `Other`.
-
-## Accessibility and performance
-
-- Responsive from 320px to 1920px, verified at sixteen widths
-- Every animation respects `prefers-reduced-motion`
-- Visible keyboard focus, and the chart lightbox is keyboard operable
-- Fonts and images self-hosted, so the page makes no third-party requests
-
-## Contact
-
-[yogeshmeka.99@gmail.com](mailto:yogeshmeka.99@gmail.com) ·
-[LinkedIn](https://www.linkedin.com/in/yogeshmeka) ·
-[GitHub](https://github.com/yogeshmeka)
+Everything is in `index.html` as plain text. The charts are the real output of the
+projects they sit beside, so if a notebook is rerun, re-export the figure and replace
+the matching file in `img/`.
