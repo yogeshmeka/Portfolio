@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yogesh Meka — Data Analyst</title>
+<meta name="description" content="Data analyst in the Dallas–Fort Worth metroplex. Retrieval systems, pipelines and dashboards, with the reasoning behind them shown in full.">
+<meta property="og:title" content="Yogesh Meka — Data Analyst">
+<meta property="og:description" content="Retrieval systems, pipelines and dashboards, with the reasoning behind them shown in full.">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23F5F5F7'/><text y='74' x='50' text-anchor='middle' font-family='sans-serif' font-size='62' font-weight='600' fill='%231D1D1F'>Y</text></svg>">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a href="#top" class="brand">Yogesh Meka</a>
+    <nav>
+      <a href="#approach">Approach</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+    </nav>
+    <a href="#contact" class="pill">Contact</a>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <h1 class="nameplate"><span class="ln"><i>Yogesh Meka</i></span></h1>
+
+    <div class="meta">
+      <span>Data analyst</span>
+      <span>Dallas–Fort Worth metroplex (DFW)</span>
+      <span>Open to new roles</span>
+    </div>
+
+    <p class="statement">I build retrieval systems, pipelines and dashboards that people use every day.</p>
+
+    <p class="links hero-links">
+      <a href="mailto:yogeshmeka.99@gmail.com" class="is-key">yogeshmeka.99@gmail.com</a>
+      <a href="https://www.linkedin.com/in/yogeshmeka" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/yogeshmeka" target="_blank" rel="noopener">GitHub</a>
+      <a href="Yogesh_Meka_Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+    </p>
+  </div>
+
+  <div class="portrait">
+    <img src="img/yogesh.webp" width="711" height="900" alt="Yogesh Meka" fetchpriority="high">
+  </div>
+</section>
+
+<div class="strip" aria-label="Charts from the work below">
+  <div class="strip-track" id="strip">
+    <figure><img src="img/mh-features.webp" alt="" loading="lazy"></figure>
+    <figure><img src="img/alz-models.webp" alt="" loading="lazy"></figure>
+    <figure><img src="img/alz-balance.webp" alt="" loading="lazy"></figure>
+    <figure><img src="img/mh-roc.webp" alt="" loading="lazy"></figure>
+    <figure><img src="img/wine-corr.webp" alt="" loading="lazy"></figure>
+    <figure><img src="img/alz-year.webp" alt="" loading="lazy"></figure>
+    <figure><img src="img/mh-clusters.webp" alt="" loading="lazy"></figure>
+    <figure><img src="img/fraud-imbalance.webp" alt="" loading="lazy"></figure>
+    <figure><img src="img/gold-corr.webp" alt="" loading="lazy"></figure>
+  </div>
+</div>
+
+<!-- approach: the thing a CV cannot do -->
+<section class="band approach" id="approach">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <h2>How I work</h2>
+      <p>Three things I hold to, all of them learned from the work below.</p>
+    </header>
+    <p class="approach-lead reveal">Most analysis fails quietly. I spend my effort on the parts where it does.</p>
+    <div class="tenets reveal-group">
+      <div>
+        <h3>A number means nothing without its baseline</h3>
+        <p>An 89.8% accuracy sounds strong until you learn the majority class is 58.4%, or that the label leaked into the features. I quote the baseline next to the result every time, including when it makes my own work look worse.</p>
+      </div>
+      <div>
+        <h3>Build the thing people will actually open</h3>
+        <p>A report nobody reads has the same value as no report. The retrieval assistant I built got adopted because it answered the question people were already asking, in the place they were already asking it.</p>
+      </div>
+      <div>
+        <h3>Keep sensitive data where it already lives</h3>
+        <p>Running retrieval on local models was a constraint I chose. HR records and engineering documents never leave the network, and there is no per-query bill to justify later.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- selected work -->
+<section class="band band-white" id="work">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <h2>Selected work</h2>
+      <p>4 projects told in full, 5 more in brief. Every chart is output from the project it sits beside.</p>
+    </header>
+
+    <article class="case reveal">
+      <p class="case-index"><span>01</span> Company RAG assistant</p>
+      <div class="case-head">
+        <div>
+          <h3><a href="projects/company-rag.html">A retrieval assistant the whole company uses</a></h3>
+          <p class="case-kicker">Staff were losing time hunting through policy documents, and knowledge was walking out of the door with people who resigned.</p>
+        </div>
+        <div class="case-stat"><b data-count>30</b><span>employees using it daily, in place of manual policy and onboarding lookups</span></div>
+      </div>
+      <div class="case-body">
+        <div>
+          <h4>Context</h4>
+          <p>Onboarding, HR policy, payroll, IT security and engineering standards lived across scattered documents at SportsExcitement. Nobody could find anything quickly, and when engineers left, the reasoning behind their work left with them.</p>
+          <p class="stack">Python, LangChain, ChromaDB, Ollama, nomic-embed-text, llama3.2</p>
+          <p class="links case-cta"><a href="projects/company-rag.html" class="is-key">Read the full case study</a></p>
+        </div>
+        <div class="diagram"><svg viewBox="0 0 564 490" role="img" aria-label="Pipeline: company documents are chunked, embedded locally with nomic-embed-text, stored in ChromaDB, retrieved above a 0.3 score threshold, and answered by llama3.2 strictly from the retrieved text."><g font-family="Instrument Sans, sans-serif"><rect x="8" y="8" width="172" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="94.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Company docs</text><rect x="196" y="8" width="172" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">HR and payroll</text><rect x="384" y="8" width="172" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="470.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">IT and onboarding</text><path d="M94 52 V78 H282 M282 52 V78 M470 52 V78 H282 M282 78 V104" stroke="#C7C7CC" fill="none"/><rect x="190" y="104" width="184" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="126.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Chunk</text><text x="282.0" y="143.0" text-anchor="middle" font-size="11" fill="#6E6E73">1,000 chars, 200 overlap</text><path d="M282 152 V180" stroke="#C7C7CC" fill="none"/><rect x="166" y="180" width="232" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="202.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Embed locally</text><text x="282.0" y="219.0" text-anchor="middle" font-size="11" fill="#6E6E73">nomic-embed-text</text><path d="M282 228 V256" stroke="#C7C7CC" fill="none"/><rect x="166" y="256" width="232" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="278.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">ChromaDB</text><text x="282.0" y="295.0" text-anchor="middle" font-size="11" fill="#6E6E73">cosine similarity, persisted</text><path d="M282 304 V332" stroke="#C7C7CC" fill="none"/><rect x="142" y="332" width="280" height="48" fill="#fff" stroke="#1D1D1F" rx="4"/><text x="282.0" y="354.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Retrieve</text><text x="282.0" y="371.0" text-anchor="middle" font-size="11" fill="#6E6E73">score threshold 0.3, k=5</text><path d="M282 380 V408" stroke="#C7C7CC" fill="none"/><rect x="166" y="408" width="232" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="434.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Answer via llama3.2</text><text x="282" y="474" text-anchor="middle" font-size="11" fill="#6E6E73">Grounded strictly in retrieved text, or it says it does not know</text></g></svg></div>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <p class="case-index"><span>02</span> Local multimodal RAG</p>
+      <div class="case-head">
+        <div>
+          <h3><a href="projects/multimodal-rag.html">RAG that can actually read the tables and figures</a></h3>
+          <p class="case-kicker">Most chat-with-PDF tools extract plain text and silently drop everything that made the document worth reading.</p>
+        </div>
+        <div class="case-stat"><b data-count>3</b><span>content types retrieved as first-class: text, tables and images</span></div>
+      </div>
+      <div class="case-body">
+        <div>
+          <h4>The problem with text-only retrieval</h4>
+          <p>Research papers, financial reports, HR policies and clinical guidelines carry their meaning in tables and figures as much as in prose. A salary band is a table. A regional breakdown is a chart. Strip those out and the retriever confidently answers from the half of the document that was left.</p>
+          <p class="stack">Python, LangChain, ChromaDB, Ollama, llama3.2-vision, unstructured, Tesseract OCR, BM25</p>
+          <p class="links case-cta"><a href="projects/multimodal-rag.html" class="is-key">Read the full case study</a></p>
+        </div>
+        <div class="diagram"><svg viewBox="0 0 564 506" role="img" aria-label="Pipeline: PDF pages are partitioned with OCR into text, tables and images; a vision model describes each; retrieval runs vector search and BM25 in parallel and merges the two ranked lists with Reciprocal Rank Fusion."><g font-family="Instrument Sans, sans-serif"><rect x="140" y="8" width="284" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">PDF pages</text><path d="M282 52 V76" stroke="#C7C7CC" fill="none"/><rect x="116" y="76" width="332" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="98.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Partition at high resolution</text><text x="282.0" y="115.0" text-anchor="middle" font-size="11" fill="#6E6E73">unstructured + Tesseract OCR</text><path d="M282 124 V148 M64 148 H500 M64 148 V172 M282 148 V172 M500 148 V172" stroke="#C7C7CC" fill="none"/><rect x="8" y="172" width="172" height="40" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="94.0" y="196.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Text</text><rect x="196" y="172" width="172" height="40" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="196.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Tables</text><rect x="384" y="172" width="172" height="40" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="470.0" y="196.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Images</text><path d="M94 212 V236 H282 M282 212 V236 M470 212 V236 H282 M282 236 V260" stroke="#C7C7CC" fill="none"/><rect x="116" y="260" width="332" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="282.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Describe with a vision model</text><text x="282.0" y="299.0" text-anchor="middle" font-size="11" fill="#6E6E73">llama3.2-vision summarises each chunk</text><path d="M282 308 V332 M90 332 H474 M90 332 V356 M474 332 V356" stroke="#C7C7CC" fill="none"/><rect x="8" y="356" width="164" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="90.0" y="382.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Vector search</text><rect x="392" y="356" width="164" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="474.0" y="382.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">BM25 keywords</text><path d="M90 400 V424 H282 M474 400 V424 H282 M282 424 V448" stroke="#C7C7CC" fill="none"/><rect x="166" y="448" width="232" height="46" fill="#fff" stroke="#1D1D1F" rx="4"/><text x="282.0" y="475.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Merge with RRF</text></g></svg></div>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <p class="case-index"><span>03</span> Social media and mental health</p>
+      <div class="case-head">
+        <div>
+          <h3><a href="projects/mental-health.html">What social media use predicts about mental health</a></h3>
+          <p class="case-kicker">481 survey responses, asking whether behaviour alone carries enough signal to flag who may need support.</p>
+        </div>
+        <div class="case-stat"><b data-count>0.90</b><span>ROC-AUC, 84.5% accuracy, against a 54.7% majority-class baseline</span></div>
+      </div>
+      <div class="case-body">
+        <div>
+          <h4>The dose-response finding</h4>
+          <p>Daily use correlated 0.421 with self-reported mental health burden. More striking was the gradient: among people using social media under an hour a day, 11.8% felt they needed counselling. Among those using it more than five hours a day, 74.1% did. The relationship is monotonic across every bucket in between, which is harder to explain away than a single correlation coefficient.</p>
+          <p class="stack">Python, pandas, scikit-learn, Tableau</p>
+          <p class="links case-cta"><a href="projects/mental-health.html" class="is-key">Read the full case study</a></p>
+        </div>
+        <div class="shots">
+<button class="shot" data-cap="Feature importance: which behaviours carry the signal"><img src="img/mh-features.webp" alt="Feature importance chart ranking which behaviours most predict mental health burden" loading="lazy"></button>
+<button class="shot" data-cap="ROC curve, 0.90 AUC against a 54.7% baseline"><img src="img/mh-roc.webp" alt="ROC curve showing 0.90 area under the curve" loading="lazy"></button>
+<button class="shot" data-cap="K-Means usage cohorts"><img src="img/mh-clusters.webp" alt="Scatter plot of K-Means clusters separating respondents into usage cohorts" loading="lazy"></button>
+<button class="shot" data-cap="Respondent demographics"><img src="img/mh-demo.webp" alt="Demographic breakdown of the 481 survey respondents" loading="lazy"></button>
+</div>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <p class="case-index"><span>04</span> Alzheimer&#x27;s model post-mortem</p>
+      <div class="case-head">
+        <div>
+          <h3><a href="projects/alzheimers.html">The 89.8% model that was reading the answer</a></h3>
+          <p class="case-kicker">A post-mortem on 227,965 CDC healthy-ageing records, and the case for publishing a negative result.</p>
+        </div>
+        <div class="case-stat"><b data-count>58.4%</b><span>what every model scores once the leaked feature is removed, with an F1 of 0.000</span></div>
+      </div>
+      <div class="case-body">
+        <div>
+          <h4>What looked like success</h4>
+          <p>Four classifiers on CDC BRFSS cognitive health indicators reported between 83% and 89.8% accuracy. Logistic regression 83.0%, decision tree and random forest 85.5%, KNN 89.8%. On a slide those are respectable numbers.</p>
+          <p class="stack">Python, pandas, scikit-learn</p>
+          <p class="links case-cta"><a href="projects/alzheimers.html" class="is-key">Read the full case study</a></p>
+        </div>
+        <div class="shots">
+<button class="shot" data-cap="Class balance: a 58.4% majority baseline"><img src="img/alz-balance.webp" alt="Bar chart of class distribution showing the 58.4 percent majority class" loading="lazy"></button>
+<button class="shot" data-cap="Reported accuracies, before the leak was found"><img src="img/alz-models.webp" alt="Bar chart comparing reported accuracy across logistic regression, decision tree, random forest and KNN" loading="lazy"></button>
+<button class="shot" data-cap="Records by survey year"><img src="img/alz-year.webp" alt="Distribution of records by survey year" loading="lazy"></button>
+</div>
+      </div>
+    </article>
+
+    <div class="more">
+      <header class="section-head is-sub reveal">
+        <h2>Everything else</h2>
+        <p>Smaller builds and coursework, each with its own write-up.</p>
+      </header>
+      <div class="also">
+        <div class="reveal">
+          <h3><a href="projects/world-happiness.html">World Happiness analysis</a></h3>
+          <p>782 country-year records across 170 countries and five years, testing which national factors actually track reported wellbeing.</p>
+          <p class="tech">Python, pandas, NumPy, Matplotlib, Seaborn</p>
+        </div>
+        <div class="reveal">
+          <h3><a href="projects/pedalproof.html">PedalProof</a></h3>
+          <p>500,000+ bicycle crash records across New York City, Tempe and San Diego, turned into something a city planner can act on.</p>
+          <p class="tech">GCP, BigQuery, Apache Hive, HDFS, SparkSQL, PySpark, OpenRefine, Tableau</p>
+        </div>
+        <div class="reveal">
+          <h3><a href="projects/tcr-ml.html">Fraud, gold and wine models</a></h3>
+          <p>Credit card fraud, gold price and wine quality, chosen because each breaks a different naive assumption.</p>
+          <p class="tech">Python, pandas, scikit-learn, matplotlib</p>
+        </div>
+        <div class="reveal">
+          <h3><a href="projects/hospital-db.html">Hospital management database</a></h3>
+          <p>Eight entities covering patients, appointments, billing, staff and inventory, with the business rules enforced in the schema rather than in application code.</p>
+          <p class="tech">SQL, ER modelling, relational design</p>
+        </div>
+        <div class="reveal">
+          <h3><a href="projects/llama-agent.html">Local LLaMA agent</a></h3>
+          <p>A small, deliberate exercise: get a large language model running entirely on one machine, with no API key and no network.</p>
+          <p class="tech">Python, llama-cpp-python, LLaMA GGUF, Jupyter</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- experience -->
+<section class="band band-white" id="experience">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <h2>Experience</h2>
+      <p>Two roles. The resume carries the rest.</p>
+    </header>
+    <div class="timeline reveal-group">
+      <div>
+        <p class="when">Jan 2026 to present</p>
+        <div>
+          <h3>Data Science Analyst, SportsExcitement LLC</h3>
+          <p>Co-lead of data analytics on SPEX. Built the retrieval assistant above, consolidated 100,000+ sports and social records into validated Python and SQL pipelines, and benchmarked competitor AI capabilities in Tableau, which drove the decision to add an LLM chatbot to the product.</p>
+        </div>
+      </div>
+      <div>
+        <p class="when">Jun 2022 to Jun 2024</p>
+        <div>
+          <h3>KPO Data Analyst, then Associate Software Engineer, Virtusa</h3>
+          <p>Automated the daily ad review and SLA report in Apps Script, turning a 45-minute manual routine into a 2-minute run and saving 4 hours of analyst time a week. Classified 50,000+ ads against client policy, and earlier built backend REST APIs in Java and Spring Boot on a Citibank banking platform.</p>
+        </div>
+      </div>
+    </div>
+    <p class="links" style="margin-top:2.5rem"><a href="Yogesh_Meka_Resume.pdf" target="_blank" rel="noopener">Download Resume</a></p>
+  </div>
+</section>
+
+<!-- skills and education -->
+<section class="band" id="about">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <h2>Skills and education</h2>
+      <p>What I use, and where I trained.</p>
+    </header>
+    <dl class="rows reveal-group">
+      <div><dt>Analytics and BI</dt><dd>SQL, Tableau, Power BI, Excel, KPI reporting, exploratory and statistical analysis, data quality, requirements gathering</dd></div>
+      <div><dt>Programming</dt><dd>Python (pandas, NumPy, scikit-learn), R, PySpark, Google Apps Script, Java</dd></div>
+      <div><dt>AI and machine learning</dt><dd>RAG, hybrid retrieval, embeddings, LangChain, ChromaDB, Ollama, logistic regression, random forest, K-Means, feature engineering</dd></div>
+      <div><dt>Data and cloud</dt><dd>ETL and ELT pipeline design, data validation, workflow automation, BigQuery, MySQL, SQLite, AWS (S3, EC2, Lambda, IAM), GCP, Git</dd></div>
+      <div><dt>Education</dt><dd>M.S. Data Science, University of North Texas, GPA 4.0, 2024 to 2026. B.E. Electronics and Telecommunication, University of Mumbai, 2018 to 2022.</dd></div>
+      <div><dt>Certifications</dt><dd>AWS Certified Solutions Architect, Associate (SAA-C03). Oracle Certified Associate, Java SE 8 Programmer.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band closer" id="contact">
+  <div class="closer-bg" aria-hidden="true"><i></i></div>
+  <div class="wrap">
+  <h2 class="reveal">Open to data analyst, data science and data engineering roles.</h2>
+  <p class="lede">Based in the Dallas–Fort Worth metroplex, and open to relocation. Email reaches me fastest.</p>
+  <p class="links">
+    <a href="mailto:yogeshmeka.99@gmail.com" class="is-key">yogeshmeka.99@gmail.com</a>
+    <a href="https://www.linkedin.com/in/yogeshmeka" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/yogeshmeka" target="_blank" rel="noopener">GitHub</a>
+    <a href="Yogesh_Meka_Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+  </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <span>Yogesh Meka, Dallas–Fort Worth, Texas</span>
+  <span>Every chart here is output from the project it sits beside.</span>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged chart">
+  <button class="lb-x" id="lbx" aria-label="Close">&#215;</button>
+  <img id="lbimg" src="" alt="">
+  <p class="lb-cap" id="lbcap"></p>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

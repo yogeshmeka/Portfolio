@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local LLaMA agent — Yogesh Meka</title>
+<meta name="description" content="A small, deliberate exercise: get a large language model running entirely on one machine, with no API key and no network.">
+<link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23F5F5F7'/><text y='74' x='50' text-anchor='middle' font-family='sans-serif' font-size='62' font-weight='600' fill='%231D1D1F'>Y</text></svg>">
+</head>
+<body class="proj">
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a href="../index.html" class="brand">Yogesh Meka</a>
+    <nav>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a href="../index.html#contact" class="pill">Contact</a>
+  </div>
+</header>
+
+<main>
+<article>
+  <div class="wrap proj-head">
+    <p class="crumb"><a href="../index.html#work">Work</a> <span>/</span> Local LLaMA agent</p>
+    <h1>A chatbot with no internet connection</h1>
+    <p class="proj-kicker">A small, deliberate exercise: get a large language model running entirely on one machine, with no API key and no network.</p>
+
+    <div class="proj-meta">
+      <div><span>Role</span><p>Solo build</p></div>
+      <div><span>Year</span><p>2025</p></div>
+      <div><span>Stack</span><p>Python, llama-cpp-python, LLaMA GGUF, Jupyter</p></div>
+      <div><span>Source</span><p><a href="https://github.com/yogeshmeka/LLAMA-AI-Agent" target="_blank" rel="noopener">LLAMA-AI-Agent</a></p></div>
+    </div>
+
+    <div class="proj-stat reveal"><b data-count>0</b><span>API keys, external calls or per-token cost</span></div>
+  </div>
+
+  <div class="wrap proj-body">
+    <div class="proj-prose">
+      <h2>What it is</h2>
+      <p>An offline chat loop built with <code>llama-cpp-python</code> against a local LLaMA <code>.gguf</code> model, running inside a Jupyter notebook. Once the model file is on disk it needs no internet connection at all.</p>
+      <h2>Why build something this small</h2>
+      <p>This was the first step toward the local-first retrieval work that followed. Before deciding that company documents should be answered by a model running on the network, I wanted to know what local inference actually costs in setup, latency and answer quality, rather than taking a blog post's word for it.</p>
+      <div class="note">
+        <strong>Honest scope</strong>
+        <p>This is a learning project, not a product. It is a chat loop and a quantised model. Its value is that it is the groundwork for the two retrieval systems above, which are the real work.</p>
+      </div>
+      <h2>Limits</h2>
+      <p>A heavily quantised 7B model gives noticeably weaker answers than a hosted frontier model. The trade is privacy and cost against quality, and for a toy Q&amp;A loop the trade is obvious; for production it needed the retrieval layer built around it.</p>
+      <p class="links proj-cta"><a href="https://github.com/yogeshmeka/LLAMA-AI-Agent" target="_blank" rel="noopener" class="is-key">Read the code on GitHub</a></p>
+    </div>
+    
+  </div>
+
+  <nav class="wrap proj-nav">
+    <a class="pn prev" href="hospital-db.html"><span>Previous</span><b>Hospital management database</b></a>
+    <span></span>
+  </nav>
+</article>
+</main>
+
+<footer class="foot wrap">
+  <span>Yogesh Meka, Dallas–Fort Worth, Texas</span>
+  <span>Every chart here is output from the project it sits beside.</span>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged chart">
+  <button class="lb-x" id="lbx" aria-label="Close">&#215;</button>
+  <img id="lbimg" src="" alt="">
+  <p class="lb-cap" id="lbcap"></p>
+</div>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

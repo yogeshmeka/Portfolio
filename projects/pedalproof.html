@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PedalProof — Yogesh Meka</title>
+<meta name="description" content="500,000+ bicycle crash records across New York City, Tempe and San Diego, turned into something a city planner can act on.">
+<link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23F5F5F7'/><text y='74' x='50' text-anchor='middle' font-family='sans-serif' font-size='62' font-weight='600' fill='%231D1D1F'>Y</text></svg>">
+</head>
+<body class="proj">
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a href="../index.html" class="brand">Yogesh Meka</a>
+    <nav>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a href="../index.html#contact" class="pill">Contact</a>
+  </div>
+</header>
+
+<main>
+<article>
+  <div class="wrap proj-head">
+    <p class="crumb"><a href="../index.html#work">Work</a> <span>/</span> PedalProof</p>
+    <h1>Where cyclists actually get hit, and when</h1>
+    <p class="proj-kicker">500,000+ bicycle crash records across New York City, Tempe and San Diego, turned into something a city planner can act on.</p>
+
+    <div class="proj-meta">
+      <div><span>Role</span><p>Team project, University of North Texas</p></div>
+      <div><span>Year</span><p>2025</p></div>
+      <div><span>Stack</span><p>GCP, BigQuery, Apache Hive, HDFS, SparkSQL, PySpark, OpenRefine, Tableau</p></div>
+      <div><span>Source</span><p><a href="https://github.com/yogeshmeka/PEDALProof-Bicycle_Accident_CloudStorage" target="_blank" rel="noopener">PEDALProof-Bicycle_Accident_CloudStorage</a></p></div>
+    </div>
+
+    <div class="proj-stat reveal"><b data-count>3</b><span>validation layers, so a bad record is caught where it enters</span></div>
+  </div>
+
+  <div class="wrap proj-body">
+    <div class="proj-prose">
+      <h2>The problem</h2>
+      <p>Cities publish crash data, but it arrives inconsistent, unvalidated and in formats that resist analysis. The question was whether the crashes follow patterns clear enough to act on. Source data came from pedbikedata.org.</p>
+      <h2>The pipeline</h2>
+      <p>Cleaning and normalisation in OpenRefine, a raw landing layer in HDFS, structured access through Hive, distributed aggregation in SparkSQL, and time series and seasonality analysis in BigQuery, with Tableau for the stakeholder dashboards. Validation runs independently at the raw, staging and analysis layers, so a malformed record is rejected where it enters rather than surfacing later as a wrong number in a chart.</p>
+      <h2>Where crashes concentrate</h2>
+      <p>Geographically: Brooklyn alone accounts for roughly 26,000 cyclist crash events in New York City, more than any other borough. In time: the 3pm to 6pm window carries the heaviest volume. Demographically: males aged 16 to 25 are the most represented group.</p>
+      <h2>The finding that changed how we read the data</h2>
+      <p>Rider behaviours such as reckless riding and failure to yield dominate the contributing causes. Weather does not. And while fewer crashes happen after dark, a higher proportion of them are fatal, which means raw crash counts understate night-time risk and a count-based safety programme would target the wrong hours.</p>
+      <div class="note">
+        <strong>What we recommended</strong>
+        <p>Segregated lanes prioritised by borough crash volume, safety campaigns targeted at the 3pm to 6pm window rather than spread evenly, and night-time lighting and visibility equipment, since severity rather than frequency is the night-time problem.</p>
+      </div>
+      <h2>Limits</h2>
+      <p>This was a six-person academic project under Prof. Schenita Floyd at the University of North Texas, not solo work. The repository holds the written report and presentation; the pipeline code is not committed to it.</p>
+      <p class="links proj-cta"><a href="https://github.com/yogeshmeka/PEDALProof-Bicycle_Accident_CloudStorage" target="_blank" rel="noopener" class="is-key">Read the code on GitHub</a></p>
+    </div>
+    <div class="proj-visual"><div class="diagram"><svg viewBox="0 0 564 300" role="img" aria-label="Pipeline: raw crash reports cleaned in OpenRefine, landed in HDFS, queried through Hive, aggregated in SparkSQL, warehoused in BigQuery and reported in Tableau, with validation at raw, staging and analysis layers."><g font-family="Instrument Sans, sans-serif"><rect x="8" y="8" width="172" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="94.0" y="30.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Raw crash reports</text><text x="94.0" y="47.0" text-anchor="middle" font-size="11" fill="#6E6E73">3 cities, 500,000+ rows</text><path d="M180 32 H206" stroke="#C7C7CC" fill="none"/><rect x="206" y="8" width="170" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="291.0" y="30.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">OpenRefine</text><text x="291.0" y="47.0" text-anchor="middle" font-size="11" fill="#6E6E73">clean, cast, normalise</text><path d="M376 32 H402" stroke="#C7C7CC" fill="none"/><rect x="402" y="8" width="154" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="479.0" y="30.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">HDFS</text><text x="479.0" y="47.0" text-anchor="middle" font-size="11" fill="#6E6E73">raw landing layer</text><path d="M479 56 V84 M94 84 H479 M94 84 V112" stroke="#C7C7CC" fill="none"/><rect x="8" y="112" width="172" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="94.0" y="134.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Hive</text><text x="94.0" y="151.0" text-anchor="middle" font-size="11" fill="#6E6E73">structured access</text><path d="M180 136 H206" stroke="#C7C7CC" fill="none"/><rect x="206" y="112" width="170" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="291.0" y="134.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">SparkSQL</text><text x="291.0" y="151.0" text-anchor="middle" font-size="11" fill="#6E6E73">distributed aggregation</text><path d="M376 136 H402" stroke="#C7C7CC" fill="none"/><rect x="402" y="112" width="154" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="479.0" y="134.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">BigQuery</text><text x="479.0" y="151.0" text-anchor="middle" font-size="11" fill="#6E6E73">time series</text><path d="M479 160 V188 M282 188 H479 M282 188 V214" stroke="#C7C7CC" fill="none"/><rect x="190" y="214" width="184" height="46" fill="#fff" stroke="#1D1D1F" rx="4"/><text x="282.0" y="241.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Tableau dashboards</text><text x="8" y="286" font-size="11" fill="#6E6E73">Validation runs independently at the raw, staging and analysis layers.</text></g></svg></div></div>
+  </div>
+
+  <nav class="wrap proj-nav">
+    <a class="pn prev" href="world-happiness.html"><span>Previous</span><b>World Happiness analysis</b></a>
+    <a class="pn next" href="tcr-ml.html"><span>Next</span><b>Fraud, gold and wine models</b></a>
+  </nav>
+</article>
+</main>
+
+<footer class="foot wrap">
+  <span>Yogesh Meka, Dallas–Fort Worth, Texas</span>
+  <span>Every chart here is output from the project it sits beside.</span>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged chart">
+  <button class="lb-x" id="lbx" aria-label="Close">&#215;</button>
+  <img id="lbimg" src="" alt="">
+  <p class="lb-cap" id="lbcap"></p>
+</div>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

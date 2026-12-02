@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social media and mental health — Yogesh Meka</title>
+<meta name="description" content="481 survey responses, asking whether behaviour alone carries enough signal to flag who may need support.">
+<link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23F5F5F7'/><text y='74' x='50' text-anchor='middle' font-family='sans-serif' font-size='62' font-weight='600' fill='%231D1D1F'>Y</text></svg>">
+</head>
+<body class="proj">
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a href="../index.html" class="brand">Yogesh Meka</a>
+    <nav>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a href="../index.html#contact" class="pill">Contact</a>
+  </div>
+</header>
+
+<main>
+<article>
+  <div class="wrap proj-head">
+    <p class="crumb"><a href="../index.html#work">Work</a> <span>/</span> Social media and mental health</p>
+    <h1>What social media use predicts about mental health</h1>
+    <p class="proj-kicker">481 survey responses, asking whether behaviour alone carries enough signal to flag who may need support.</p>
+
+    <div class="proj-meta">
+      <div><span>Role</span><p>Solo analysis</p></div>
+      <div><span>Year</span><p>2025</p></div>
+      <div><span>Stack</span><p>Python, pandas, scikit-learn, Tableau</p></div>
+      <div><span>Source</span><p><a href="https://github.com/yogeshmeka/social-media-mental-health-prediction" target="_blank" rel="noopener">social-media-mental-health-prediction</a></p></div>
+    </div>
+
+    <div class="proj-stat reveal"><b data-count>0.90</b><span>ROC-AUC, 84.5% accuracy, against a 54.7% majority-class baseline</span></div>
+  </div>
+
+  <div class="wrap proj-body">
+    <div class="proj-prose">
+      <h2>The dose-response finding</h2>
+      <p>Daily use correlated 0.421 with self-reported mental health burden. More striking was the gradient: among people using social media under an hour a day, 11.8% felt they needed counselling. Among those using it more than five hours a day, 74.1% did. The relationship is monotonic across every bucket in between, which is harder to explain away than a single correlation coefficient.</p>
+      <h2>The modelling decision that mattered</h2>
+      <p>I built the classifier on behaviour and demographics alone and deliberately excluded the self-reported distress scores. Including them would have pushed accuracy higher and taught the model nothing, because those scores are close to the label itself. The point was to find out whether observable behaviour carries signal on its own.</p>
+      <h2>Segmentation</h2>
+      <p>K-Means separated respondents into distinct usage cohorts rather than treating them as one population. The clusters differ in both intensity and purpose of use, which matters because a heavy user scrolling purposelessly and a heavy user maintaining relationships are not the same risk profile.</p>
+      <div class="note">
+        <strong>What this is not</strong>
+        <p>Survey data is self-reported and cross-sectional, so this is association and never causation. People already struggling may simply use their phones more. The 54.7% baseline is quoted deliberately: 84.5% accuracy only means something once you know what guessing the majority class would have scored.</p>
+      </div>
+      <h2>Limits</h2>
+      <p>481 respondents is a small, self-selected sample, so it does not generalise to a population. The outcome is self-reported rather than clinically assessed.</p>
+      <p class="links proj-cta"><a href="https://github.com/yogeshmeka/social-media-mental-health-prediction" target="_blank" rel="noopener" class="is-key">Read the code on GitHub</a></p>
+    </div>
+    <div class="proj-visual"><div class="shots">
+<button class="shot" data-cap="Feature importance: which behaviours carry the signal"><img src="../img/mh-features.webp" alt="Feature importance chart ranking which behaviours most predict mental health burden" loading="lazy"></button>
+<button class="shot" data-cap="ROC curve, 0.90 AUC against a 54.7% baseline"><img src="../img/mh-roc.webp" alt="ROC curve showing 0.90 area under the curve" loading="lazy"></button>
+<button class="shot" data-cap="K-Means usage cohorts"><img src="../img/mh-clusters.webp" alt="Scatter plot of K-Means clusters separating respondents into usage cohorts" loading="lazy"></button>
+<button class="shot" data-cap="Respondent demographics"><img src="../img/mh-demo.webp" alt="Demographic breakdown of the 481 survey respondents" loading="lazy"></button>
+</div></div>
+  </div>
+
+  <nav class="wrap proj-nav">
+    <a class="pn prev" href="multimodal-rag.html"><span>Previous</span><b>Local multimodal RAG</b></a>
+    <a class="pn next" href="alzheimers.html"><span>Next</span><b>Alzheimer&#x27;s model post-mortem</b></a>
+  </nav>
+</article>
+</main>
+
+<footer class="foot wrap">
+  <span>Yogesh Meka, Dallas–Fort Worth, Texas</span>
+  <span>Every chart here is output from the project it sits beside.</span>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged chart">
+  <button class="lb-x" id="lbx" aria-label="Close">&#215;</button>
+  <img id="lbimg" src="" alt="">
+  <p class="lb-cap" id="lbcap"></p>
+</div>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

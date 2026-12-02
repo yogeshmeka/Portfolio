@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company RAG assistant — Yogesh Meka</title>
+<meta name="description" content="Staff were losing time hunting through policy documents, and knowledge was walking out of the door with people who resigned.">
+<link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23F5F5F7'/><text y='74' x='50' text-anchor='middle' font-family='sans-serif' font-size='62' font-weight='600' fill='%231D1D1F'>Y</text></svg>">
+</head>
+<body class="proj">
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a href="../index.html" class="brand">Yogesh Meka</a>
+    <nav>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a href="../index.html#contact" class="pill">Contact</a>
+  </div>
+</header>
+
+<main>
+<article>
+  <div class="wrap proj-head">
+    <p class="crumb"><a href="../index.html#work">Work</a> <span>/</span> Company RAG assistant</p>
+    <h1>A retrieval assistant the whole company uses</h1>
+    <p class="proj-kicker">Staff were losing time hunting through policy documents, and knowledge was walking out of the door with people who resigned.</p>
+
+    <div class="proj-meta">
+      <div><span>Role</span><p>Proposed, scoped and built it</p></div>
+      <div><span>Year</span><p>2026</p></div>
+      <div><span>Stack</span><p>Python, LangChain, ChromaDB, Ollama, nomic-embed-text, llama3.2</p></div>
+      <div><span>Source</span><p><a href="https://github.com/yogeshmeka/Company-RAG-demo-RAG-pipeline" target="_blank" rel="noopener">Company-RAG-demo-RAG-pipeline</a></p></div>
+    </div>
+
+    <div class="proj-stat reveal"><b data-count>30</b><span>employees using it daily, in place of manual policy and onboarding lookups</span></div>
+  </div>
+
+  <div class="wrap proj-body">
+    <div class="proj-prose">
+      <h2>Context</h2>
+      <p>Onboarding, HR policy, payroll, IT security and engineering standards lived across scattered documents at SportsExcitement. Nobody could find anything quickly, and when engineers left, the reasoning behind their work left with them.</p>
+      <h2>What I built</h2>
+      <p>Documents are loaded and split into 1,000-character chunks with 200 characters of overlap, embedded locally with <code>nomic-embed-text</code>, and persisted to a ChromaDB collection using cosine similarity. Retrieval uses a score threshold rather than a fixed top-k, so a query with no good match returns nothing instead of returning the five least-bad chunks.</p>
+      <h2>The conversational layer</h2>
+      <p>A single-turn question is the easy case. The harder one is the follow-up: someone asks about annual leave, then asks "what about for senior employees?". That second question is meaningless to a retriever on its own, so the pipeline rewrites it into a standalone query using the conversation history before it ever reaches the vector store.</p>
+      <h2>Why local</h2>
+      <p>Running on Ollama was a constraint I chose, not a limitation I worked around. HR records and engineering documents never leave the network, there is no per-query bill to justify later, and the system keeps working without an internet connection.</p>
+      <div class="note">
+        <strong>The hard part was not the model</strong>
+        <p>It was chunking documents so an answer cites the right paragraph of the right policy rather than a plausible-sounding blend of three. Every generation prompt instructs the model to answer strictly from retrieved context and to say when the answer is not there. Retrieval quality is a document problem long before it is a model problem.</p>
+      </div>
+      <h2>Limits</h2>
+      <p>The public repository is a demo of this pipeline built on synthetic company documents, not the production deployment, which is internal. The demo retrieves by vector similarity alone; hybrid keyword and vector retrieval is proven out in the multimodal RAG project and is what the production system runs.</p>
+      <p class="links proj-cta"><a href="https://github.com/yogeshmeka/Company-RAG-demo-RAG-pipeline" target="_blank" rel="noopener" class="is-key">Read the code on GitHub</a></p>
+    </div>
+    <div class="proj-visual"><div class="diagram"><svg viewBox="0 0 564 490" role="img" aria-label="Pipeline: company documents are chunked, embedded locally with nomic-embed-text, stored in ChromaDB, retrieved above a 0.3 score threshold, and answered by llama3.2 strictly from the retrieved text."><g font-family="Instrument Sans, sans-serif"><rect x="8" y="8" width="172" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="94.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Company docs</text><rect x="196" y="8" width="172" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">HR and payroll</text><rect x="384" y="8" width="172" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="470.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">IT and onboarding</text><path d="M94 52 V78 H282 M282 52 V78 M470 52 V78 H282 M282 78 V104" stroke="#C7C7CC" fill="none"/><rect x="190" y="104" width="184" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="126.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Chunk</text><text x="282.0" y="143.0" text-anchor="middle" font-size="11" fill="#6E6E73">1,000 chars, 200 overlap</text><path d="M282 152 V180" stroke="#C7C7CC" fill="none"/><rect x="166" y="180" width="232" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="202.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Embed locally</text><text x="282.0" y="219.0" text-anchor="middle" font-size="11" fill="#6E6E73">nomic-embed-text</text><path d="M282 228 V256" stroke="#C7C7CC" fill="none"/><rect x="166" y="256" width="232" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="278.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">ChromaDB</text><text x="282.0" y="295.0" text-anchor="middle" font-size="11" fill="#6E6E73">cosine similarity, persisted</text><path d="M282 304 V332" stroke="#C7C7CC" fill="none"/><rect x="142" y="332" width="280" height="48" fill="#fff" stroke="#1D1D1F" rx="4"/><text x="282.0" y="354.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Retrieve</text><text x="282.0" y="371.0" text-anchor="middle" font-size="11" fill="#6E6E73">score threshold 0.3, k=5</text><path d="M282 380 V408" stroke="#C7C7CC" fill="none"/><rect x="166" y="408" width="232" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="434.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Answer via llama3.2</text><text x="282" y="474" text-anchor="middle" font-size="11" fill="#6E6E73">Grounded strictly in retrieved text, or it says it does not know</text></g></svg></div></div>
+  </div>
+
+  <nav class="wrap proj-nav">
+    <span></span>
+    <a class="pn next" href="multimodal-rag.html"><span>Next</span><b>Local multimodal RAG</b></a>
+  </nav>
+</article>
+</main>
+
+<footer class="foot wrap">
+  <span>Yogesh Meka, Dallas–Fort Worth, Texas</span>
+  <span>Every chart here is output from the project it sits beside.</span>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged chart">
+  <button class="lb-x" id="lbx" aria-label="Close">&#215;</button>
+  <img id="lbimg" src="" alt="">
+  <p class="lb-cap" id="lbcap"></p>
+</div>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alzheimer&#x27;s model post-mortem — Yogesh Meka</title>
+<meta name="description" content="A post-mortem on 227,965 CDC healthy-ageing records, and the case for publishing a negative result.">
+<link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23F5F5F7'/><text y='74' x='50' text-anchor='middle' font-family='sans-serif' font-size='62' font-weight='600' fill='%231D1D1F'>Y</text></svg>">
+</head>
+<body class="proj">
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a href="../index.html" class="brand">Yogesh Meka</a>
+    <nav>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a href="../index.html#contact" class="pill">Contact</a>
+  </div>
+</header>
+
+<main>
+<article>
+  <div class="wrap proj-head">
+    <p class="crumb"><a href="../index.html#work">Work</a> <span>/</span> Alzheimer&#x27;s model post-mortem</p>
+    <h1>The 89.8% model that was reading the answer</h1>
+    <p class="proj-kicker">A post-mortem on 227,965 CDC healthy-ageing records, and the case for publishing a negative result.</p>
+
+    <div class="proj-meta">
+      <div><span>Role</span><p>Solo analysis</p></div>
+      <div><span>Year</span><p>2025</p></div>
+      <div><span>Stack</span><p>Python, pandas, scikit-learn</p></div>
+      <div><span>Source</span><p><a href="https://github.com/yogeshmeka/Alzheimer_s_Disease_and_Healthy_Aging_Project" target="_blank" rel="noopener">Alzheimer_s_Disease_and_Healthy_Aging_Project</a></p></div>
+    </div>
+
+    <div class="proj-stat reveal"><b data-count>58.4%</b><span>what every model scores once the leaked feature is removed, with an F1 of 0.000</span></div>
+  </div>
+
+  <div class="wrap proj-body">
+    <div class="proj-prose">
+      <h2>What looked like success</h2>
+      <p>Four classifiers on CDC BRFSS cognitive health indicators reported between 83% and 89.8% accuracy. Logistic regression 83.0%, decision tree and random forest 85.5%, KNN 89.8%. On a slide those are respectable numbers.</p>
+      <h2>Why they were not real</h2>
+      <p>The label had been derived from a threshold on <code>Data_Value</code>, and <code>Data_Value</code> was still sitting in the feature set. The models were not predicting cognitive decline. They were reading the quantity the label had been computed from.</p>
+      <h2>How I proved it</h2>
+      <p>A three-way comparison rather than an argument. Trained on all features, KNN scores 89.8%. Trained on <code>Data_Value</code> and nothing else, 89.8%, so that single column carries the entire result. Trained on everything except it, every model collapses to the 58.4% majority-class baseline and predicts one class for every record, giving an F1 of exactly 0.000.</p>
+      <h2>What I did about it</h2>
+      <p>I re-ran the notebook end to end, fixed the categorical encoders that were being fit inconsistently, and rewrote the findings so the leak and the collapse are the headline rather than a footnote.</p>
+      <div class="note">
+        <strong>Why this is on the page at all</strong>
+        <p>The honest result is that these features do not predict this label, and the write-up says so. Target leakage is quiet, it survives code review, and it is the failure most likely to reach production. I would rather show that I catch it than show four numbers that flatter me.</p>
+      </div>
+      <h2>Limits</h2>
+      <p>The dataset is aggregated public-health surveillance, not patient-level clinical data, so it was never going to support individual-level prediction regardless of the leak.</p>
+      <p class="links proj-cta"><a href="https://github.com/yogeshmeka/Alzheimer_s_Disease_and_Healthy_Aging_Project" target="_blank" rel="noopener" class="is-key">Read the code on GitHub</a></p>
+    </div>
+    <div class="proj-visual"><div class="shots">
+<button class="shot" data-cap="Class balance: a 58.4% majority baseline"><img src="../img/alz-balance.webp" alt="Bar chart of class distribution showing the 58.4 percent majority class" loading="lazy"></button>
+<button class="shot" data-cap="Reported accuracies, before the leak was found"><img src="../img/alz-models.webp" alt="Bar chart comparing reported accuracy across logistic regression, decision tree, random forest and KNN" loading="lazy"></button>
+<button class="shot" data-cap="Records by survey year"><img src="../img/alz-year.webp" alt="Distribution of records by survey year" loading="lazy"></button>
+</div></div>
+  </div>
+
+  <nav class="wrap proj-nav">
+    <a class="pn prev" href="mental-health.html"><span>Previous</span><b>Social media and mental health</b></a>
+    <a class="pn next" href="world-happiness.html"><span>Next</span><b>World Happiness analysis</b></a>
+  </nav>
+</article>
+</main>
+
+<footer class="foot wrap">
+  <span>Yogesh Meka, Dallas–Fort Worth, Texas</span>
+  <span>Every chart here is output from the project it sits beside.</span>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged chart">
+  <button class="lb-x" id="lbx" aria-label="Close">&#215;</button>
+  <img id="lbimg" src="" alt="">
+  <p class="lb-cap" id="lbcap"></p>
+</div>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

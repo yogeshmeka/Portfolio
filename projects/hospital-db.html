@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital management database — Yogesh Meka</title>
+<meta name="description" content="Eight entities covering patients, appointments, billing, staff and inventory, with the business rules enforced in the schema rather than in application code.">
+<link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23F5F5F7'/><text y='74' x='50' text-anchor='middle' font-family='sans-serif' font-size='62' font-weight='600' fill='%231D1D1F'>Y</text></svg>">
+</head>
+<body class="proj">
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a href="../index.html" class="brand">Yogesh Meka</a>
+    <nav>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a href="../index.html#contact" class="pill">Contact</a>
+  </div>
+</header>
+
+<main>
+<article>
+  <div class="wrap proj-head">
+    <p class="crumb"><a href="../index.html#work">Work</a> <span>/</span> Hospital management database</p>
+    <h1>A hospital schema where the invalid booking cannot exist</h1>
+    <p class="proj-kicker">Eight entities covering patients, appointments, billing, staff and inventory, with the business rules enforced in the schema rather than in application code.</p>
+
+    <div class="proj-meta">
+      <div><span>Role</span><p>Team project. My part: data insertion, ER diagram and the SQL query work</p></div>
+      <div><span>Year</span><p>2025</p></div>
+      <div><span>Stack</span><p>SQL, ER modelling, relational design</p></div>
+      <div><span>Source</span><p><a href="https://github.com/yogeshmeka/HospitalManagement-relational-database-project" target="_blank" rel="noopener">HospitalManagement-relational-database-project</a></p></div>
+    </div>
+
+    <div class="proj-stat reveal"><b data-count>8</b><span>core entities, each with foreign keys that make orphaned records impossible</span></div>
+  </div>
+
+  <div class="wrap proj-body">
+    <div class="proj-prose">
+      <h2>The design goal</h2>
+      <p>Build a normalised schema supporting hospital administration end to end: real-time patient access across departments, constraint-enforced record keeping, appointment scheduling that cannot create invalid bookings, and billing tied to the services actually delivered.</p>
+      <h2>The entities</h2>
+      <p>Department, Doctor, Nurse, Patient, Insurance, MedicalHistory, Appointment and BillingDetails, each with a creation script and a seeded insert script.</p>
+      <h2>Rules in the schema, not the application</h2>
+      <p>Foreign keys across every relationship, so an appointment or a billing row cannot reference a patient who does not exist. NOT NULL on the fields the hospital cannot operate without. A unique head per department. And a trigger on appointment dates that rejects invalid bookings outright rather than storing them and hoping something downstream notices.</p>
+      <h2>Query work</h2>
+      <p>Filtering patient and appointment records, validating that the constraints actually reject bad input including invalid doctor IDs, department-level aggregations, multi-table joins across patient, doctor, appointment and billing, and billing-based patient history retrieval.</p>
+      <div class="note">
+        <strong>Why constraints over application logic</strong>
+        <p>Application code can be bypassed, rewritten or called from a second service that nobody told you about. A foreign key and a trigger cannot. Putting the rule in the schema means the invalid state is not merely discouraged, it is unrepresentable.</p>
+      </div>
+      <h2>Limits</h2>
+      <p>A four-person coursework project for Data Modeling for Information Professionals at the University of North Texas. My contribution was data insertion, the ER diagram and the SQL queries; schema design and constraints, testing and documentation were owned by teammates.</p>
+      <p class="links proj-cta"><a href="https://github.com/yogeshmeka/HospitalManagement-relational-database-project" target="_blank" rel="noopener" class="is-key">Read the code on GitHub</a></p>
+    </div>
+    <div class="proj-visual"><div class="diagram"><svg viewBox="0 0 564 276" role="img" aria-label="Entity diagram: Department, Doctor, Nurse, Patient, Insurance, MedicalHistory, Appointment and BillingDetails, linked by foreign keys, with a trigger validating appointment dates."><g font-family="Instrument Sans, sans-serif"><rect x="8" y="8" width="164" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="90.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Department</text><rect x="200" y="8" width="164" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Doctor</text><rect x="392" y="8" width="164" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="474.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Nurse</text><rect x="8" y="96" width="164" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="90.0" y="122.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Patient</text><rect x="200" y="96" width="164" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="122.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Insurance</text><rect x="392" y="96" width="164" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="474.0" y="122.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">MedicalHistory</text><rect x="104" y="184" width="164" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="186.0" y="210.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Appointment</text><rect x="296" y="184" width="164" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="378.0" y="210.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">BillingDetails</text><path d="M90 52 V74 H282 V52" stroke="#C7C7CC" fill="none"/><path d="M282 52 V74 H474 V52" stroke="#C7C7CC" fill="none"/><path d="M90 140 V162 H186 V184" stroke="#C7C7CC" fill="none"/><path d="M282 52 V74 M186 184 V162" stroke="#C7C7CC" fill="none"/><path d="M90 96 V74" stroke="#C7C7CC" fill="none"/><path d="M282 140 V162 H186" stroke="#C7C7CC" fill="none"/><path d="M474 140 V162 H378 V184" stroke="#C7C7CC" fill="none"/><path d="M268 206 H296" stroke="#C7C7CC" fill="none"/><text x="8" y="262" font-size="11" fill="#6E6E73">Foreign keys on every relationship. A trigger rejects invalid appointment dates at write time.</text></g></svg></div></div>
+  </div>
+
+  <nav class="wrap proj-nav">
+    <a class="pn prev" href="tcr-ml.html"><span>Previous</span><b>Fraud, gold and wine models</b></a>
+    <a class="pn next" href="llama-agent.html"><span>Next</span><b>Local LLaMA agent</b></a>
+  </nav>
+</article>
+</main>
+
+<footer class="foot wrap">
+  <span>Yogesh Meka, Dallas–Fort Worth, Texas</span>
+  <span>Every chart here is output from the project it sits beside.</span>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged chart">
+  <button class="lb-x" id="lbx" aria-label="Close">&#215;</button>
+  <img id="lbimg" src="" alt="">
+  <p class="lb-cap" id="lbcap"></p>
+</div>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

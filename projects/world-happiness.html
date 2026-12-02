@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Happiness analysis — Yogesh Meka</title>
+<meta name="description" content="782 country-year records across 170 countries and five years, testing which national factors actually track reported wellbeing.">
+<link rel="preload" href="../fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23F5F5F7'/><text y='74' x='50' text-anchor='middle' font-family='sans-serif' font-size='62' font-weight='600' fill='%231D1D1F'>Y</text></svg>">
+</head>
+<body class="proj">
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a href="../index.html" class="brand">Yogesh Meka</a>
+    <nav>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a href="../index.html#contact" class="pill">Contact</a>
+  </div>
+</header>
+
+<main>
+<article>
+  <div class="wrap proj-head">
+    <p class="crumb"><a href="../index.html#work">Work</a> <span>/</span> World Happiness analysis</p>
+    <h1>Six factors, and only one of them is a surprise</h1>
+    <p class="proj-kicker">782 country-year records across 170 countries and five years, testing which national factors actually track reported wellbeing.</p>
+
+    <div class="proj-meta">
+      <div><span>Role</span><p>Solo analysis</p></div>
+      <div><span>Year</span><p>2025</p></div>
+      <div><span>Stack</span><p>Python, pandas, NumPy, Matplotlib, Seaborn</p></div>
+      <div><span>Source</span><p><a href="https://github.com/yogeshmeka/World-Happiness-Analysis-Dashboard" target="_blank" rel="noopener">World-Happiness-Analysis-Dashboard</a></p></div>
+    </div>
+
+    <div class="proj-stat reveal"><b data-count>69.4%</b><span>of the variation in happiness explained by the six factors together</span></div>
+  </div>
+
+  <div class="wrap proj-body">
+    <div class="proj-prose">
+      <h2>The data</h2>
+      <p>Five annual World Happiness Report releases combined into one panel: 782 country-year records, 170 countries, 2015 to 2019, with no missing values. Seven columns covering the happiness score and the six contributing factors.</p>
+      <h2>What tracks happiness</h2>
+      <p>GDP per capita leads at a correlation of +0.706, explaining 49.8% of the variation on its own. Healthy life expectancy follows at +0.661, then social support at +0.649 and freedom at +0.551. Perceptions of corruption trails at +0.347.</p>
+      <h2>The result that is not intuitive</h2>
+      <p>Generosity correlates at +0.138 and explains under 2% of the variation by itself. How much a country gives says close to nothing about how happy it reports being. It is the one factor in the official index that earns its place on principle rather than on evidence.</p>
+      <h2>Stability over five years</h2>
+      <p>The global mean happiness score moved from 5.376 in 2015 to 5.407 in 2019, a change of 0.03 points. Individual countries rise and fall considerably; in aggregate the measure barely moves. The gap between the highest country, Denmark at 7.55, and the lowest, Burundi at 3.08, is 4.47 points on a 10-point scale.</p>
+      <div class="note">
+        <strong>Correlation, stated as such</strong>
+        <p>These are Pearson correlations and single-factor ordinary least squares fits on observational country-level data. A country is not a controlled experiment, and GDP per capita is entangled with almost everything else in the table.</p>
+      </div>
+      <h2>Limits</h2>
+      <p>Country-level aggregates say nothing about individuals within a country, and the happiness score is itself a survey instrument with its own measurement error.</p>
+      <p class="links proj-cta"><a href="https://github.com/yogeshmeka/World-Happiness-Analysis-Dashboard" target="_blank" rel="noopener" class="is-key">Read the code on GitHub</a></p>
+    </div>
+    <div class="proj-visual"><div class="diagram"><svg viewBox="0 0 564 276" role="img" aria-label="Bar chart of each factor's correlation with the happiness score: GDP per capita 0.706, healthy life expectancy 0.661, social support 0.649, freedom 0.551, perceptions of corruption 0.347, generosity 0.138."><g font-family="Instrument Sans, sans-serif"><text x="8" y="16" font-size="11" fill="#6E6E73">Correlation with happiness score, 782 country-year records</text><text x="188" y="48" text-anchor="end" font-size="12" fill="#1D1D1F">GDP per capita</text><rect x="196" y="37" width="236" height="14" fill="#ECECEF" rx="2"/><rect x="196" y="37" width="166.6" height="14" fill="#1D1D1F" rx="2"/><text x="444" y="48" font-size="11.5" fill="#6E6E73" font-variant-numeric="tabular-nums">+0.706</text><text x="500" y="48" font-size="11.5" fill="#6E6E73" font-variant-numeric="tabular-nums">49.8%</text><text x="188" y="82" text-anchor="end" font-size="12" fill="#1D1D1F">Healthy life expectancy</text><rect x="196" y="71" width="236" height="14" fill="#ECECEF" rx="2"/><rect x="196" y="71" width="156.0" height="14" fill="#1D1D1F" rx="2"/><text x="444" y="82" font-size="11.5" fill="#6E6E73" font-variant-numeric="tabular-nums">+0.661</text><text x="500" y="82" font-size="11.5" fill="#6E6E73" font-variant-numeric="tabular-nums">43.7%</text><text x="188" y="116" text-anchor="end" font-size="12" fill="#1D1D1F">Social support</text><rect x="196" y="105" width="236" height="14" fill="#ECECEF" rx="2"/><rect x="196" y="105" width="153.2" height="14" fill="#1D1D1F" rx="2"/><text x="444" y="116" font-size="11.5" fill="#6E6E73" font-variant-numeric="tabular-nums">+0.649</text><text x="500" y="116" font-size="11.5" fill="#6E6E73" font-variant-numeric="tabular-nums">42.1%</text><text x="188" y="150" text-anchor="end" font-size="12" fill="#1D1D1F">Freedom</text><rect x="196" y="139" width="236" height="14" fill="#ECECEF" rx="2"/><rect x="196" y="139" width="130.0" height="14" fill="#1D1D1F" rx="2"/><text x="444" y="150" font-size="11.5" fill="#6E6E73" font-variant-numeric="tabular-nums">+0.551</text><text x="500" y="150" font-size="11.5" fill="#6E6E73" font-variant-numeric="tabular-nums">30.4%</text><text x="188" y="184" text-anchor="end" font-size="12" fill="#1D1D1F">Perceptions of corruption</text><rect x="196" y="173" width="236" height="14" fill="#ECECEF" rx="2"/><rect x="196" y="173" width="81.9" height="14" fill="#1D1D1F" rx="2"/><text x="444" y="184" font-size="11.5" fill="#6E6E73" font-variant-numeric="tabular-nums">+0.347</text><text x="500" y="184" font-size="11.5" fill="#6E6E73" font-variant-numeric="tabular-nums">12.1%</text><text x="188" y="218" text-anchor="end" font-size="12" fill="#1D1D1F">Generosity</text><rect x="196" y="207" width="236" height="14" fill="#ECECEF" rx="2"/><rect x="196" y="207" width="32.6" height="14" fill="#B8B8BD" rx="2"/><text x="444" y="218" font-size="11.5" fill="#6E6E73" font-variant-numeric="tabular-nums">+0.138</text><text x="500" y="218" font-size="11.5" fill="#6E6E73" font-variant-numeric="tabular-nums">1.9%</text><text x="444" y="26" font-size="10" fill="#9A9AA0">r</text><text x="500" y="26" font-size="10" fill="#9A9AA0">explains</text><line x1="8" y1="248" x2="556" y2="248" stroke="#D2D2D7"/><text x="8" y="270" font-size="11.5" fill="#6E6E73">Generosity, in grey, explains under 2% on its own.</text></g></svg></div></div>
+  </div>
+
+  <nav class="wrap proj-nav">
+    <a class="pn prev" href="alzheimers.html"><span>Previous</span><b>Alzheimer&#x27;s model post-mortem</b></a>
+    <a class="pn next" href="pedalproof.html"><span>Next</span><b>PedalProof</b></a>
+  </nav>
+</article>
+</main>
+
+<footer class="foot wrap">
+  <span>Yogesh Meka, Dallas–Fort Worth, Texas</span>
+  <span>Every chart here is output from the project it sits beside.</span>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged chart">
+  <button class="lb-x" id="lbx" aria-label="Close">&#215;</button>
+  <img id="lbimg" src="" alt="">
+  <p class="lb-cap" id="lbcap"></p>
+</div>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>
