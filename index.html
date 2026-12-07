@@ -16,6 +16,7 @@
 
 <link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/console.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23F5F5F7'/><text y='74' x='50' text-anchor='middle' font-family='sans-serif' font-size='62' font-weight='600' fill='%231D1D1F'>Y</text></svg>">
 <script>document.documentElement.className += " js";</script>
 </head>
@@ -78,6 +79,44 @@
 </div>
 
 <!-- approach: the thing a CV cannot do -->
+
+<section class="band console-band" id="ask">
+  <div class="wrap">
+    <div class="console" id="console">
+      <div class="console-head">
+        <h2>Ask this page</h2>
+        <div class="idx" id="idxstat"><span class="dot"></span>indexing&hellip;</div>
+      </div>
+      <p class="console-sub">The lexical half of the retriever I run at work, rebuilt here over my own writing.
+      Type a question and watch it tokenize, score every passage and rank them.</p>
+
+      <div class="askrow">
+        <form id="askform" autocomplete="off">
+          <label class="vh" for="q">Ask about my work</label>
+          <input id="q" type="text" placeholder="how did the Alzheimer&rsquo;s model fail?" value="hybrid retrieval and target leakage">
+          <button class="go" type="submit">Rank</button>
+        </form>
+      </div>
+      <div class="tries">
+        <span>Try</span>
+        <button class="try" type="button">target leakage</button>
+        <button class="try" type="button">what did you automate</button>
+        <button class="try" type="button">banking experience</button>
+        <button class="try" type="button">cycling crashes</button>
+        <button class="try" type="button">offline llm no api key</button>
+      </div>
+
+      <dl class="readout" id="readout" hidden></dl>
+      <ul class="hits" id="hits"></ul>
+    </div>
+    <p class="console-note"><b>What this actually is.</b> Real BM25, k1&nbsp;=&nbsp;1.5, b&nbsp;=&nbsp;0.75, with
+    stopword removal and suffix stemming, scoring 58 passages drawn from the case studies and roles on this page.
+    It runs entirely in your browser: no API, no server, no key. The production system at work pairs this with
+    vector embeddings so paraphrased questions still land; that half needs a model and is not on this page.
+    Ask something using none of my words and it will honestly return nothing.</p>
+  </div>
+</section>
+
 <section class="band approach" id="approach">
   <div class="wrap">
     <header class="section-head reveal">
@@ -240,7 +279,7 @@
   <div class="wrap">
     <header class="section-head reveal">
       <h2>Experience</h2>
-      <p>Two roles. The resume carries the rest.</p>
+      <p>Three roles, earliest at the bottom. The resume carries the rest.</p>
     </header>
     <div class="timeline reveal-group">
       <div>
@@ -257,8 +296,41 @@
           <p>Automated the daily ad review and SLA report in Apps Script, turning a 45-minute manual routine into a 2-minute run and saving 4 hours of analyst time a week. Classified 50,000+ ads against client policy, and earlier built backend REST APIs in Java and Spring Boot on a Citibank banking platform.</p>
         </div>
       </div>
+      <div>
+        <p class="when">Aug 2021 to Nov 2021</p>
+        <div>
+          <h3>Machine Learning Engineer, Technical Coding Research Innovations</h3>
+          <p>Four-month internship in Mumbai. Built three supervised pipelines, on credit card fraud, gold price and wine quality, comparing them with cross-validation against their baselines. The write-up of what each one was really testing is in the work above.</p>
+        </div>
+      </div>
     </div>
     <p class="links" style="margin-top:2.5rem"><a href="Yogesh_Meka_Resume.pdf" target="_blank" rel="noopener">Download Resume</a></p>
+  </div>
+</section>
+
+
+<!-- certifications -->
+<section class="band band-white" id="certs">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <h2>Certifications</h2>
+      <p>Two proctored exams, with credential IDs so they can be checked.</p>
+    </header>
+    <div class="certs reveal-group">
+      <article class="cert">
+        <p class="cert-issuer">Amazon Web Services</p>
+        <h3>Solutions Architect, Associate</h3>
+        <p class="cert-meta">SAA-C03 &middot; issued July 2025 &middot; valid to July 2028</p>
+        <p class="cert-id">Credential AWS05277266</p>
+      </article>
+      <article class="cert">
+        <p class="cert-issuer">Oracle</p>
+        <h3>Java SE 8 Programmer I</h3>
+        <p class="cert-meta">1Z0-808 &middot; issued December 2022</p>
+        <p class="cert-id">Credential 40176023</p>
+      </article>
+    </div>
+    <p class="cert-also">Also completed Agile Foundations through LinkedIn Learning, September 2025. Listed separately because it is a short course rather than a proctored exam, and I would rather the two above carry the weight.</p>
   </div>
 </section>
 
@@ -275,7 +347,6 @@
       <div><dt>AI and machine learning</dt><dd>RAG, hybrid retrieval, embeddings, LangChain, ChromaDB, Ollama, logistic regression, random forest, K-Means, feature engineering</dd></div>
       <div><dt>Data and cloud</dt><dd>ETL and ELT pipeline design, data validation, workflow automation, BigQuery, MySQL, SQLite, AWS (S3, EC2, Lambda, IAM), GCP, Git</dd></div>
       <div><dt>Education</dt><dd>M.S. Data Science, University of North Texas, GPA 4.0, 2024 to 2026. B.E. Electronics and Telecommunication, University of Mumbai, 2018 to 2022.</dd></div>
-      <div><dt>Certifications</dt><dd>AWS Certified Solutions Architect, Associate (SAA-C03). Oracle Certified Associate, Java SE 8 Programmer.</dd></div>
     </dl>
   </div>
 </section>
@@ -308,5 +379,7 @@
 </div>
 
 <script src="assets/app.js"></script>
+<script src="assets/retrieve.js"></script>
+<script src="assets/console.js"></script>
 </body>
 </html>
