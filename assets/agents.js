@@ -11,7 +11,7 @@
     ["#case-multimodal",       "Multimodal retrieval",         "Text, tables and images all retrievable, merged with reciprocal rank fusion."],
     ["#case-mental",       "Mental health classifier",     "0.90 ROC-AUC against a 54.7% baseline, and a clean dose-response gradient from 11.8% to 74.1%."],
     ["#case-alz",       "The model that failed",        "89.8% accuracy collapsed to 58.4% once I removed a feature that was leaking the answer. It is on the site because it is true."],
-    ["#more",       "Five more projects",           "World happiness, cycling crashes, three supervised problems, a hospital schema and a fully offline agent."],
+        ["#deck",       "Nine projects, dealt as a deck","Scroll the stack. Every card is a real case study page, and the corner button opens it."],
     ["#experience", "Three roles",                  "Analytics co-lead now, Google Ads policy analytics before that, and a Citibank retail banking platform before that."],
     ["#certs",      "Two proctored exams",          "AWS Solutions Architect Associate and Oracle Java SE 8, both with credential IDs you can check."],
     ["#contact",    "Open to roles",                "Data analyst, data science and data engineering. The resume is one click away."]
