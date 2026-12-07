@@ -17,6 +17,7 @@
 <link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/console.css">
+<link rel="stylesheet" href="assets/pipeline.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23F5F5F7'/><text y='74' x='50' text-anchor='middle' font-family='sans-serif' font-size='62' font-weight='600' fill='%231D1D1F'>Y</text></svg>">
 <script>document.documentElement.className += " js";</script>
 </head>
@@ -88,7 +89,7 @@
         <div class="idx" id="idxstat"><span class="dot"></span>indexing&hellip;</div>
       </div>
       <p class="console-sub">The lexical half of the retriever I run at work, rebuilt here over my own writing.
-      Type a question and watch it tokenize, score every passage and rank them.</p>
+      Ask a question and watch it move through the four stages, each showing its own working.</p>
 
       <div class="askrow">
         <form id="askform" autocomplete="off">
@@ -106,14 +107,18 @@
         <button class="try" type="button">offline llm no api key</button>
       </div>
 
+      <div class="pipe">
+        <div class="stage" id="s-tok"><span class="nm"><span class="pip"></span>1 &middot; Tokenizer</span><span class="st">waiting</span><span class="sub"></span></div>
+        <div class="stage" id="s-ret"><span class="nm"><span class="pip"></span>2 &middot; Retriever</span><span class="st">waiting</span><span class="sub"></span></div>
+        <div class="stage" id="s-rank"><span class="nm"><span class="pip"></span>3 &middot; Reranker</span><span class="st">waiting</span><span class="sub"></span></div>
+        <div class="stage" id="s-crit"><span class="nm"><span class="pip"></span>4 &middot; Critic</span><span class="st">waiting</span><span class="sub"></span></div>
+      </div>
+      <div class="verdict" id="verdict" hidden></div>
+
       <dl class="readout" id="readout" hidden></dl>
       <ul class="hits" id="hits"></ul>
     </div>
-    <p class="console-note"><b>What this actually is.</b> Real BM25, k1&nbsp;=&nbsp;1.5, b&nbsp;=&nbsp;0.75, with
-    stopword removal and suffix stemming, scoring 58 passages drawn from the case studies and roles on this page.
-    It runs entirely in your browser: no API, no server, no key. The production system at work pairs this with
-    vector embeddings so paraphrased questions still land; that half needs a model and is not on this page.
-    Ask something using none of my words and it will honestly return nothing.</p>
+    <p class="console-note"><b>These four stages are arithmetic, not four language models.</b> I have named them the way an agentic retrieval pipeline is usually drawn, because that is the pattern, but every stage here is deterministic and you can read all 90 lines of it in <a href="assets/retrieve.js">retrieve.js</a>. The retriever is real BM25, k1&nbsp;=&nbsp;1.5, b&nbsp;=&nbsp;0.75, with stopword removal and suffix stemming over 58 passages of my own writing. The reranker genuinely promotes featured work and real roles. The critic genuinely refuses below a score of 3. It all runs in your browser: no API, no server, no key. The production system at work puts a vector retriever alongside the BM25 so paraphrased questions still land; that half needs a model and is not on this page.</p>
   </div>
 </section>
 
