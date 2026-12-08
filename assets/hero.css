@@ -70,3 +70,44 @@
   .chip{width:3rem;height:3rem}
   .chip svg,.chip img{width:1.3rem;height:1.3rem}
 }
+
+/* ---- The badge for phones and tablets ----------------------------------
+   The 3D one needs three.js, which no phone should download for an
+   ornament, so below 1100px the same badge is drawn in CSS instead. */
+.badge-lite{display:none}
+
+@media (max-width:1100px){
+  .badge-lite{
+    display:block; position:relative; width:188px; margin:2.75rem auto .5rem;
+    padding-top:68px; transform-origin:50% 0; animation:sway 6s ease-in-out infinite;
+  }
+  .badge-lite .cord{position:absolute; top:0; width:2.5px; height:72px; background:var(--accent); border-radius:2px}
+  .badge-lite .cord.l{left:50%; margin-left:-30px; transform-origin:50% 0; transform:rotate(-23deg)}
+  .badge-lite .cord.r{left:50%; margin-left:28px; transform-origin:50% 0; transform:rotate(23deg)}
+  .badge-lite .clip{
+    position:absolute; top:62px; left:50%; margin-left:-11px; width:22px; height:11px;
+    border-radius:3px; background:#8E93B4; box-shadow:inset 0 -1px 0 rgba(0,0,0,.18);
+  }
+  .bcard{
+    position:relative; border-radius:12px; overflow:hidden; background:#fff;
+    border:1px solid var(--rule); padding:0 .9rem 1rem; text-align:center;
+    box-shadow:0 18px 36px -18px rgba(17,19,43,.42);
+  }
+  .bstripe{display:block; height:9px; margin:0 -.9rem 1rem; background:var(--grad)}
+  .bphoto{
+    display:block; width:92px; height:104px; margin:0 auto .7rem; overflow:hidden;
+    border-radius:46px 46px 12px 12px; background:var(--accent-50);
+  }
+  .bphoto img{width:100%; height:100%; object-fit:cover; object-position:50% 18%}
+  .bcard b{display:block; font-size:.98rem; font-weight:650; letter-spacing:-.015em}
+  .bcard i{display:block; font-style:normal; font-size:.78rem; color:var(--accent); margin-top:.15rem}
+  .bcard small{display:block; font-size:.66rem; color:var(--ink-3); margin-top:.45rem; line-height:1.4}
+  .bcode{
+    display:block; height:22px; margin-top:.8rem;
+    background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,
+      var(--ink) 4px 5px,transparent 5px 9px,var(--ink) 9px 11px,transparent 11px 13px);
+    opacity:.8;
+  }
+  @keyframes sway{0%,100%{transform:rotate(-2.4deg)} 50%{transform:rotate(2.4deg)}}
+}
+@media (prefers-reduced-motion:reduce){ .badge-lite{animation:none} }

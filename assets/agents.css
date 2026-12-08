@@ -75,7 +75,7 @@
   .bot{width:42px; height:48px; transform:translateX(-50%) scale(.78)}
   .scout-tag{font-size:.66rem; bottom:56px}
 }
-@media (max-width:420px){ .scout{display:none} }
+@media (max-width:420px){ .bot{transform:translateX(-50%) scale(.66)} .scout-tag{font-size:.62rem; max-width:62vw; overflow:hidden; text-overflow:ellipsis} }
 @media (prefers-reduced-motion:reduce){
   .bot .arm,.bot .leg,.bot .bulb,.bot .blink{animation:none}
   .bot.flip{animation:none}
