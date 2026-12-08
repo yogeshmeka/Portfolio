@@ -7,7 +7,7 @@ const MOUNT = document.getElementById('lanyard');
 if (MOUNT) init(MOUNT);
 
 function init(mount) {
-  const ACCENT = '#11705C', PAPER = '#F5F5F7', INK = '#1D1D1F', INK2 = '#6E6E73';
+  const ACCENT = '#4A2BE8', PAPER = '#F2F4FD', INK = '#11132B', INK2 = '#5A5F7D';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- card face, drawn once to a canvas ---------- */
@@ -32,7 +32,7 @@ function init(mount) {
     g.quadraticCurveTo(px, py + ph, px, py + ph - 18);
     g.closePath();
     g.clip();
-    g.fillStyle = '#EAF3F0'; g.fillRect(px, py, pw, ph);
+    g.fillStyle = '#EEEBFE'; g.fillRect(px, py, pw, ph);
     if (photo) {
       const s = Math.max(pw / photo.width, ph / photo.height);
       const dw = photo.width * s, dh = photo.height * s;
@@ -49,7 +49,7 @@ function init(mount) {
     g.fillText('Data Analyst', W / 2, py + ph + 134);
     g.fillStyle = INK2;
     g.font = '400 24px "Instrument Sans", system-ui, sans-serif';
-    g.fillText('Dallas–Fort Worth · open to remote', W / 2, py + ph + 182);
+    g.fillText('Dallas-Fort Worth, open to remote', W / 2, py + ph + 182);
 
     // a few bars, the way a real badge carries an identifier
     let bx = 150;
@@ -228,8 +228,11 @@ function init(mount) {
     clip.position.copy(end);
     clip.rotation.z = ang;
 
-    card.position.set(end.x, end.y - CARD_H / 2 - 0.18, 0);
-    card.rotation.z = ang * 0.85;
+    /* Hang the card along the rope direction and give it the rope's own angle,
+       so the clip sits exactly on the card's top centre at every swing angle. */
+    const drop = CARD_H / 2 + 0.18;
+    card.position.set(end.x + Math.sin(ang) * drop, end.y - Math.cos(ang) * drop, 0);
+    card.rotation.z = ang;
     swing += 0.012;
     card.rotation.y = reduce ? 0 : Math.sin(swing) * 0.22 + (end.x - TOP.x) * 0.12;
 

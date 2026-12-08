@@ -6,18 +6,21 @@
 }
 
 :root{
-  --paper:#F5F5F7;
+  --paper:#F2F4FD;
   --surface:#FFFFFF;
-  --ink:#1D1D1F;
-  --ink-2:#6E6E73;
-  --ink-3:#86868B;
-  --rule:#D2D2D7;
-  --rule-soft:#E4E4E7;
-  --accent:#11705C;
-  --accent-700:#0C5546;
-  --accent-50:#EAF3F0;
-  --accent-100:#D6E8E2;
-  --signal:#11705C;
+  --ink:#11132B;
+  --ink-2:#5A5F7D;
+  --ink-3:#868CA8;
+  --rule:#D6DAEE;
+  --rule-soft:#E7EAF7;
+  --accent:#4A2BE8;
+  --accent-700:#3A1FC2;
+  --accent-50:#EEEBFE;
+  --accent-100:#DCD6FD;
+  --signal:#4A2BE8;
+  --accent-2:#00C2D1;     /* second series: bright cyan */
+  --accent-3:#FF7A3D;     /* third series: bright coral */
+  --grad:linear-gradient(100deg,#4A2BE8 0%,#6B3BF5 45%,#00C2D1 100%);
 
   --col:min(1120px, 100% - 3rem);
   --narrow:min(760px, 100% - 3rem);
@@ -170,7 +173,7 @@ a{color:inherit}
 @media (max-width:880px){ .case-body{grid-template-columns:1fr} }
 
 .note{background:var(--paper); border-left:2px solid var(--ink); padding:1.25rem 1.5rem; margin:0 0 1.6rem}
-.band-white .note{background:#F5F5F7}
+.band-white .note{background:#F2F4FD}
 .note strong{display:block; font-size:.875rem; margin-bottom:.4rem; color:var(--ink)}
 .note p{margin:0 !important; font-size:.9375rem; color:var(--ink-2)}
 
@@ -181,14 +184,14 @@ a{color:inherit}
   padding:.55rem; cursor:zoom-in; display:block; width:100%; border-radius:6px;
   transition:border-color .2s, transform .2s var(--ease);
 }
-.band-white .shot{background:#FCFCFD}
+.band-white .shot{background:#FBFCFF}
 .shot:hover{border-color:var(--rule); transform:translateY(-2px)}
 .shot img{width:100%; height:auto}
 .shots > .shot:last-child:nth-child(odd){grid-column:1 / -1}
 .shots > .shot:last-child:nth-child(odd) img{max-height:280px; width:auto; margin-inline:auto}
 
 .diagram{border:1px solid var(--rule-soft); background:var(--surface); padding:1.5rem; border-radius:6px}
-.band-white .diagram{background:#FCFCFD}
+.band-white .diagram{background:#FBFCFF}
 .diagram svg{width:100%; height:auto}
 
 /* ============ also built ============ */
@@ -499,3 +502,21 @@ a{color:inherit}
 }
 
 #more{margin-bottom:clamp(1.25rem,2.5vw,2rem)}
+
+/* ---- The figures carry the colour --------------------------------------
+   A recruiter scans this page for numbers, so the numbers are the brightest
+   thing on it. Everything around them stays quiet. */
+.case-stat b, .brief-fig b, .proj-stat b{
+  background:var(--grad); -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:var(--accent);
+}
+@supports not (background-clip:text){
+  .case-stat b, .brief-fig b, .proj-stat b{-webkit-text-fill-color:var(--accent)}
+}
+.case-stat{border-left-width:2px; border-left-color:var(--accent-3)}
+.brief-fig{border-left-color:var(--accent-3)}
+.proj-stat{border-left-color:var(--accent-3)}
+.section-head{border-top-color:var(--accent)}
+.section-head.is-sub{border-top-color:var(--rule)}
+.case-index span{background:var(--accent-50); color:var(--accent-700)}
+.cert::before{background:var(--accent-3)}

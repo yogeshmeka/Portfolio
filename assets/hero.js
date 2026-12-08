@@ -39,9 +39,6 @@
     var s = document.createElement("script");
     s.type = "module"; s.src = "assets/lanyard.js";
     document.body.appendChild(s);
-    var hint = document.createElement("div");
-    hint.className = "lanyard-hint"; hint.textContent = "drag the badge";
-    mount.appendChild(hint);
   }
   if ("requestIdleCallback" in window) requestIdleCallback(maybeLoad, { timeout: 1800 });
   else setTimeout(maybeLoad, 700);

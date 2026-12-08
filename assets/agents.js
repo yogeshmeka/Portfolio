@@ -1,170 +1,119 @@
+/* Scout. One robot that walks the full length of the page.
+   Its horizontal position maps to scroll progress, so it doubles as a
+   progress read-out: hero at the far left, contact at the far right. It
+   flips on crossing into a new section and names the section it reached.
+   Clicking it jumps to the next section. */
 (function () {
   "use strict";
+
+  var SECTIONS = [
+    ["top",        "Yogesh Meka"],
+    ["ask",        "a retriever you can run"],
+    ["approach",   "how I work"],
+    ["work",       "selected work"],
+    ["more",       "five more, in brief"],
+    ["experience", "three roles"],
+    ["certs",      "two proctored exams"],
+    ["about",      "skills and education"],
+    ["contact",    "open to roles"]
+  ].filter(function (s) { return document.getElementById(s[0]); });
+  if (SECTIONS.length < 2) return;
+
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Eleven stops, each pointing at something really on the page. */
-  var STOPS = [
-    ["#top",        "Yogesh Meka",                  "Data analyst in the Dallas-Fort Worth metroplex. Three years in industry, and an M.S. in Data Science at a 4.0."],
-    ["#ask",        "A retriever you can run",      "Real BM25 over 58 passages of my own writing, scored in your browser. Type anything into it."],
-    ["#approach",   "How I work",                   "Most analysis fails quietly, so I spend the effort on the parts where it does."],
-    ["#case-rag",       "A retrieval assistant",        "I proposed and built it. About 30 people at my company now use it every day."],
-    ["#case-multimodal",       "Multimodal retrieval",         "Text, tables and images all retrievable, merged with reciprocal rank fusion."],
-    ["#case-mental",       "Mental health classifier",     "0.90 ROC-AUC against a 54.7% baseline, and a clean dose-response gradient from 11.8% to 74.1%."],
-    ["#case-alz",       "The model that failed",        "89.8% accuracy collapsed to 58.4% once I removed a feature that was leaking the answer. It is on the site because it is true."],
-    ["#more",       "Five more, in brief",          "A SQL schema, a 500,000-record crash pipeline, and a gold model whose 0.989 R squared is not a forecast."],
-    ["#experience", "Three roles",                  "Analytics co-lead now, Google Ads policy analytics before that, and a Citibank retail banking platform before that."],
-    ["#certs",      "Two proctored exams",          "AWS Solutions Architect Associate and Oracle Java SE 8, both with credential IDs you can check."],
-    ["#contact",    "Open to roles",                "Data analyst, data science and data engineering. The resume is one click away."]
-  ];
-
-  var AMBIENT = ["indexing case studies", "reading the corpus", "scoring passages",
-                 "checking the limits section", "walking the timeline", "verifying credentials"];
-
   var layer = document.createElement("div");
-  layer.className = "agents";
-  layer.innerHTML = '<div class="lane" id="lane"></div>';
+  layer.className = "scout";
+  layer.innerHTML =
+    '<div class="scout-rail">' +
+      '<div class="scout-tag" id="scoutTag"></div>' +
+      '<div class="bot idle" id="bot" role="button" tabindex="0" aria-label="Scroll to the next section">' +
+        '<span class="shadow"></span>' +
+        '<span class="bulb"></span><span class="ant"></span>' +
+        '<span class="arm l"></span><span class="arm r"></span>' +
+        '<span class="leg l"></span><span class="leg r"></span>' +
+        '<span class="shell"></span>' +
+        '<span class="face"><span class="eye l"></span><span class="eye r"></span>' +
+        '<span class="blink"></span></span>' +
+      '</div>' +
+    '</div>';
   document.body.appendChild(layer);
-  var lane = layer.querySelector("#lane");
 
-  var dock = document.createElement("div");
-  dock.className = "dock";
-  dock.innerHTML = '<button class="ambient-only" id="botToggle" type="button">Hide bots</button>' +
-                   '<button class="primary" id="tourBtn" type="button">Run the tour</button>';
-  document.body.appendChild(dock);
+  var rail = layer.querySelector(".scout-rail");
+  var bot  = layer.querySelector("#bot");
+  var tag  = layer.querySelector("#scoutTag");
 
-  /* ---- ambient walkers ---- */
-  var bots = [];
-  function makeBot(delay, speed, label) {
-    var el = document.createElement("div");
-    el.className = "bot";
-    el.innerHTML = '<span class="body"><span class="eye"></span><span class="scan"></span>' +
-                   '<span class="leg l"></span><span class="leg r"></span></span>' +
-                   '<span class="tag"></span>';
-    lane.appendChild(el);
-    var b = { el: el, tag: el.querySelector(".tag"), x: -220 - delay, speed: speed, label: label };
-    bots.push(b);
-    return b;
-  }
-
-  function laneWidth() { return lane.clientWidth + 260; }
-
-  function tick() {
-    if (!running) return;
-    var w = laneWidth();
-    bots.forEach(function (b) {
-      b.x += b.speed;
-      if (b.x > w) {
-        b.x = -240;
-        b.label = AMBIENT[Math.floor(Math.random() * AMBIENT.length)];
-        b.tag.innerHTML = "<b>agent</b> &middot; " + b.label;
-      }
-      b.el.style.transform = "translateX(" + b.x + "px)";
-    });
-    requestAnimationFrame(tick);
-  }
-
-  var running = false;
-  function startAmbient() {
-    if (bots.length === 0) {
-      makeBot(0, 0.55, AMBIENT[0]);
-      makeBot(420, 0.38, AMBIENT[2]);
-      makeBot(820, 0.7, AMBIENT[4]);
-      bots.forEach(function (b) { b.tag.innerHTML = "<b>agent</b> &middot; " + b.label; });
+  /* ---- which section is in view ---- */
+  function currentIndex() {
+    var mark = window.scrollY + window.innerHeight * 0.45, found = 0;
+    for (var i = 0; i < SECTIONS.length; i++) {
+      var el = document.getElementById(SECTIONS[i][0]);
+      if (el && el.getBoundingClientRect().top + window.scrollY <= mark) found = i;
     }
-    layer.hidden = false;
-    if (!running) { running = true; requestAnimationFrame(tick); }
+    return found;
   }
-  function stopAmbient() { running = false; layer.hidden = true; }
 
-  /* ---- the tour ---- */
-  var card = null, idx = 0, touring = false;
-
-  function clearCard() { if (card) { card.remove(); card = null; } }
-
-  function showStop(i) {
-    idx = i;
-    var s = STOPS[i];
-    var target = document.querySelector(s[0]) || document.body;
-    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-
-    clearCard();
-    card = document.createElement("div");
-    card.className = "tourcard";
-    card.innerHTML =
-      '<div class="step">Stop ' + (i + 1) + " of " + STOPS.length + "</div>" +
-      "<h4>" + s[1] + "</h4><p>" + s[2] + "</p>" +
-      '<div class="row">' +
-        (i > 0 ? '<button type="button" data-a="prev">Back</button>' : "") +
-        (i < STOPS.length - 1
-          ? '<button class="go" type="button" data-a="next">Next</button>'
-          : '<button class="go" type="button" data-a="end">Finish</button>') +
-        '<button type="button" data-a="end">Stop tour</button>' +
-      "</div>";
-    document.body.appendChild(card);
-    place();
-    requestAnimationFrame(function () { card.classList.add("in"); });
-
-    card.addEventListener("click", function (e) {
-      var a = e.target.getAttribute && e.target.getAttribute("data-a");
-      if (a === "next") showStop(idx + 1);
-      else if (a === "prev") showStop(idx - 1);
-      else if (a === "end") endTour();
-    });
+  function progress() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    return h <= 0 ? 0 : Math.min(1, Math.max(0, window.scrollY / h));
   }
+
+  /* ---- walk ---- */
+  var x = 0, idx = -1, stopTimer = 0, flipping = false;
 
   function place() {
-    if (!card) return;
-    var w = card.offsetWidth || 340;
-    card.style.left = Math.max(16, window.innerWidth - w - 24) + "px";
-    card.style.bottom = "92px";
-  }
-  window.addEventListener("resize", place);
-
-  function startTour() {
-    touring = true;
-    stopAmbient();
-    layer.hidden = false;
-    // one lead bot walks the lane during the tour
-    bots.forEach(function (b, i) { b.el.style.display = i === 0 ? "" : "none"; });
-    if (bots[0]) { bots[0].x = 40; bots[0].el.style.transform = "translateX(40px)"; }
-    document.getElementById("tourBtn").textContent = "Stop tour";
-    showStop(0);
-  }
-  function endTour() {
-    touring = false;
-    clearCard();
-    bots.forEach(function (b) { b.el.style.display = ""; });
-    document.getElementById("tourBtn").textContent = "Run the tour";
-    startAmbient();
+    var w = rail.clientWidth;
+    var pad = 36;                                   // keep the robot fully on screen
+    x = pad + progress() * Math.max(0, w - pad * 2);
+    if (!flipping) bot.style.transform = "translateX(-50%)";
+    bot.style.left = x.toFixed(1) + "px";
+    // the tag is wider than the robot, so clamp it to the rail independently
+    var half = tag.offsetWidth / 2 || 60;
+    tag.style.left = Math.min(Math.max(x, half + 4), w - half - 4).toFixed(1) + "px";
   }
 
-  document.getElementById("tourBtn").addEventListener("click", function () {
-    touring ? endTour() : startTour();
+  function announce(i) {
+    tag.innerHTML = "<b>scout</b> " + SECTIONS[i][1];
+    tag.classList.add("show");
+    place();
+    clearTimeout(announce.t);
+    announce.t = setTimeout(function () { tag.classList.remove("show"); }, 2600);
+  }
+
+  function flip() {
+    if (reduce || flipping) return;
+    flipping = true;
+    bot.classList.add("flip");
+    setTimeout(function () {
+      bot.classList.remove("flip");
+      bot.style.transform = "translateX(-50%)";
+      flipping = false;
+    }, 720);
+  }
+
+  function onScroll() {
+    bot.classList.remove("idle");
+    place();
+    var i = currentIndex();
+    if (i !== idx) { idx = i; announce(i); flip(); }
+    clearTimeout(stopTimer);
+    stopTimer = setTimeout(function () { bot.classList.add("idle"); }, 220);
+  }
+
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", place, { passive: true });
+
+  /* ---- clicking it moves you on ---- */
+  function next() {
+    var i = Math.min(SECTIONS.length - 1, currentIndex() + 1);
+    var el = document.getElementById(SECTIONS[i][0]);
+    if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+  bot.addEventListener("click", next);
+  bot.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); }
   });
-  var hidden = false;
-  document.getElementById("botToggle").addEventListener("click", function () {
-    hidden = !hidden;
-    this.textContent = hidden ? "Show bots" : "Hide bots";
-    hidden ? stopAmbient() : startAmbient();
-  });
-  document.addEventListener("keydown", function (e) {
-    if (!touring) return;
-    if (e.key === "Escape") endTour();
-    if (e.key === "ArrowRight" && idx < STOPS.length - 1) showStop(idx + 1);
-    if (e.key === "ArrowLeft" && idx > 0) showStop(idx - 1);
-  });
 
-  // during the tour the lead bot paces slowly; ambient otherwise
-  function tourPace() {
-    if (touring && bots[0]) {
-      var b = bots[0], w = laneWidth();
-      b.x += 0.3; if (b.x > w) b.x = -240;
-      b.tag.innerHTML = "<b>agent</b> &middot; stop " + (idx + 1) + " of " + STOPS.length;
-      b.el.style.transform = "translateX(" + b.x + "px)";
-    }
-    requestAnimationFrame(tourPace);
-  }
-  requestAnimationFrame(tourPace);
-
-  startAmbient();
+  place();
+  idx = currentIndex();
+  setTimeout(function () { announce(idx); }, 1200);
 })();

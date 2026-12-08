@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yogesh Meka, Data Analyst</title>
-<meta name="description" content="Data analyst in the Dallas–Fort Worth metroplex. Retrieval systems, pipelines and dashboards, with the reasoning behind them shown in full.">
+<meta name="description" content="Data analyst in the Dallas-Fort Worth metroplex. Retrieval systems, pipelines and dashboards, with the reasoning behind them shown in full.">
 <meta property="og:title" content="Yogesh Meka, Data Analyst">
 <meta property="og:description" content="Retrieval systems, pipelines and dashboards, with the reasoning behind them shown in full.">
 <meta property="og:type" content="website">
@@ -44,11 +44,11 @@
 <section class="hero2" id="top">
   <div class="hero2-in">
     <div class="hero2-copy">
-      <span class="avail"><span class="ping" aria-hidden="true"></span>Open to data roles</span>
+      <span class="avail">Open to data roles</span>
 
       <h1><span class="greet" id="greet" aria-hidden="true"></span><span class="vh">Hello. </span>I am Yogesh Meka</h1>
 
-      <p class="role">Data analyst, Dallas&ndash;Fort Worth</p>
+      <p class="role">Data analyst, Dallas-Fort Worth</p>
 
       <p class="blurb">Three years turning messy data into things people actually use: SQL and Python pipelines,
       dashboards that get opened twice, and a retrieval assistant about 30 colleagues run every day.
@@ -57,7 +57,6 @@
       <div class="hero2-cta">
         <a class="pillbtn" href="Yogesh_Meka_Resume.pdf" download>Download CV</a>
         <a class="pillbtn arrow" href="#contact">
-          <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           Let&rsquo;s connect
         </a>
       </div>
@@ -76,7 +75,7 @@
     <div class="console" id="console">
       <div class="console-head">
         <h2>Ask this page</h2>
-        <div class="idx" id="idxstat"><span class="dot"></span>indexing&hellip;</div>
+        <div class="idx" id="idxstat">indexing&hellip;</div>
       </div>
       <p class="console-sub">The lexical half of the retriever I run at work, rebuilt here over my own writing.
       Ask a question and watch it move through the four stages, each showing its own working.</p>
@@ -98,10 +97,10 @@
       </div>
 
       <div class="pipe">
-        <div class="stage" id="s-tok"><span class="nm"><span class="pip"></span>1 &middot; Tokenizer</span><span class="st">waiting</span><span class="sub"></span></div>
-        <div class="stage" id="s-ret"><span class="nm"><span class="pip"></span>2 &middot; Retriever</span><span class="st">waiting</span><span class="sub"></span></div>
-        <div class="stage" id="s-rank"><span class="nm"><span class="pip"></span>3 &middot; Reranker</span><span class="st">waiting</span><span class="sub"></span></div>
-        <div class="stage" id="s-crit"><span class="nm"><span class="pip"></span>4 &middot; Critic</span><span class="st">waiting</span><span class="sub"></span></div>
+        <div class="stage" id="s-tok"><span class="nm"><span class="pip"></span>1. Tokenizer</span><span class="st">waiting</span><span class="sub"></span></div>
+        <div class="stage" id="s-ret"><span class="nm"><span class="pip"></span>2. Retriever</span><span class="st">waiting</span><span class="sub"></span></div>
+        <div class="stage" id="s-rank"><span class="nm"><span class="pip"></span>3. Reranker</span><span class="st">waiting</span><span class="sub"></span></div>
+        <div class="stage" id="s-crit"><span class="nm"><span class="pip"></span>4. Critic</span><span class="st">waiting</span><span class="sub"></span></div>
       </div>
       <div class="verdict" id="verdict" hidden></div>
 
@@ -161,7 +160,7 @@
           <p class="stack">Python, LangChain, ChromaDB, Ollama, nomic-embed-text, llama3.2</p>
           <p class="links case-cta"><a href="projects/company-rag.html" class="is-key">Read the full case study</a></p>
         </div>
-        <div class="diagram"><svg viewBox="0 0 564 490" role="img" aria-label="Pipeline: company documents are chunked, embedded locally with nomic-embed-text, stored in ChromaDB, retrieved above a 0.3 score threshold, and answered by llama3.2 strictly from the retrieved text."><g font-family="Instrument Sans, sans-serif"><rect x="8" y="8" width="172" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="94.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Company docs</text><rect x="196" y="8" width="172" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">HR and payroll</text><rect x="384" y="8" width="172" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="470.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">IT and onboarding</text><path d="M94 52 V78 H282 M282 52 V78 M470 52 V78 H282 M282 78 V104" stroke="#C7C7CC" fill="none"/><rect x="190" y="104" width="184" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="126.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Chunk</text><text x="282.0" y="143.0" text-anchor="middle" font-size="11" fill="#6E6E73">1,000 chars, 200 overlap</text><path d="M282 152 V180" stroke="#C7C7CC" fill="none"/><rect x="166" y="180" width="232" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="202.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Embed locally</text><text x="282.0" y="219.0" text-anchor="middle" font-size="11" fill="#6E6E73">nomic-embed-text</text><path d="M282 228 V256" stroke="#C7C7CC" fill="none"/><rect x="166" y="256" width="232" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="278.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">ChromaDB</text><text x="282.0" y="295.0" text-anchor="middle" font-size="11" fill="#6E6E73">cosine similarity, persisted</text><path d="M282 304 V332" stroke="#C7C7CC" fill="none"/><rect x="142" y="332" width="280" height="48" fill="#fff" stroke="#1D1D1F" rx="4"/><text x="282.0" y="354.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Retrieve</text><text x="282.0" y="371.0" text-anchor="middle" font-size="11" fill="#6E6E73">score threshold 0.3, k=5</text><path d="M282 380 V408" stroke="#C7C7CC" fill="none"/><rect x="166" y="408" width="232" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="434.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Answer via llama3.2</text><text x="282" y="474" text-anchor="middle" font-size="11" fill="#6E6E73">Grounded strictly in retrieved text, or it says it does not know</text></g></svg></div>
+        <div class="diagram"><svg viewBox="0 0 564 490" role="img" aria-label="Pipeline: company documents are chunked, embedded locally with nomic-embed-text, stored in ChromaDB, retrieved above a 0.3 score threshold, and answered by llama3.2 strictly from the retrieved text."><g font-family="Instrument Sans, sans-serif"><rect x="8" y="8" width="172" height="44" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="94.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#11132B">Company docs</text><rect x="196" y="8" width="172" height="44" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="282.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#11132B">HR and payroll</text><rect x="384" y="8" width="172" height="44" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="470.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#11132B">IT and onboarding</text><path d="M94 52 V78 H282 M282 52 V78 M470 52 V78 H282 M282 78 V104" stroke="#C7C7CC" fill="none"/><rect x="190" y="104" width="184" height="48" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="282.0" y="126.0" text-anchor="middle" font-size="12.5" fill="#11132B">Chunk</text><text x="282.0" y="143.0" text-anchor="middle" font-size="11" fill="#5A5F7D">1,000 chars, 200 overlap</text><path d="M282 152 V180" stroke="#C7C7CC" fill="none"/><rect x="166" y="180" width="232" height="48" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="282.0" y="202.0" text-anchor="middle" font-size="12.5" fill="#11132B">Embed locally</text><text x="282.0" y="219.0" text-anchor="middle" font-size="11" fill="#5A5F7D">nomic-embed-text</text><path d="M282 228 V256" stroke="#C7C7CC" fill="none"/><rect x="166" y="256" width="232" height="48" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="282.0" y="278.0" text-anchor="middle" font-size="12.5" fill="#11132B">ChromaDB</text><text x="282.0" y="295.0" text-anchor="middle" font-size="11" fill="#5A5F7D">cosine similarity, persisted</text><path d="M282 304 V332" stroke="#C7C7CC" fill="none"/><rect x="142" y="332" width="280" height="48" fill="#fff" stroke="#11132B" rx="4"/><text x="282.0" y="354.0" text-anchor="middle" font-size="12.5" fill="#11132B">Retrieve</text><text x="282.0" y="371.0" text-anchor="middle" font-size="11" fill="#5A5F7D">score threshold 0.3, k=5</text><path d="M282 380 V408" stroke="#C7C7CC" fill="none"/><rect x="166" y="408" width="232" height="44" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="282.0" y="434.5" text-anchor="middle" font-size="12.5" fill="#11132B">Answer via llama3.2</text><text x="282" y="474" text-anchor="middle" font-size="11" fill="#5A5F7D">Grounded strictly in retrieved text, or it says it does not know</text></g></svg></div>
       </div>
     </article>
 
@@ -181,7 +180,7 @@
           <p class="stack">Python, LangChain, ChromaDB, Ollama, llama3.2-vision, unstructured, Tesseract OCR, BM25</p>
           <p class="links case-cta"><a href="projects/multimodal-rag.html" class="is-key">Read the full case study</a></p>
         </div>
-        <div class="diagram"><svg viewBox="0 0 564 506" role="img" aria-label="Pipeline: PDF pages are partitioned with OCR into text, tables and images; a vision model describes each; retrieval runs vector search and BM25 in parallel and merges the two ranked lists with Reciprocal Rank Fusion."><g font-family="Instrument Sans, sans-serif"><rect x="140" y="8" width="284" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">PDF pages</text><path d="M282 52 V76" stroke="#C7C7CC" fill="none"/><rect x="116" y="76" width="332" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="98.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Partition at high resolution</text><text x="282.0" y="115.0" text-anchor="middle" font-size="11" fill="#6E6E73">unstructured + Tesseract OCR</text><path d="M282 124 V148 M64 148 H500 M64 148 V172 M282 148 V172 M500 148 V172" stroke="#C7C7CC" fill="none"/><rect x="8" y="172" width="172" height="40" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="94.0" y="196.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Text</text><rect x="196" y="172" width="172" height="40" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="196.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Tables</text><rect x="384" y="172" width="172" height="40" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="470.0" y="196.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Images</text><path d="M94 212 V236 H282 M282 212 V236 M470 212 V236 H282 M282 236 V260" stroke="#C7C7CC" fill="none"/><rect x="116" y="260" width="332" height="48" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="282.0" y="282.0" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Describe with a vision model</text><text x="282.0" y="299.0" text-anchor="middle" font-size="11" fill="#6E6E73">llama3.2-vision summarises each chunk</text><path d="M282 308 V332 M90 332 H474 M90 332 V356 M474 332 V356" stroke="#C7C7CC" fill="none"/><rect x="8" y="356" width="164" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="90.0" y="382.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Vector search</text><rect x="392" y="356" width="164" height="44" fill="#fff" stroke="#D2D2D7" rx="4"/><text x="474.0" y="382.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">BM25 keywords</text><path d="M90 400 V424 H282 M474 400 V424 H282 M282 424 V448" stroke="#C7C7CC" fill="none"/><rect x="166" y="448" width="232" height="46" fill="#fff" stroke="#1D1D1F" rx="4"/><text x="282.0" y="475.5" text-anchor="middle" font-size="12.5" fill="#1D1D1F">Merge with RRF</text></g></svg></div>
+        <div class="diagram"><svg viewBox="0 0 564 506" role="img" aria-label="Pipeline: PDF pages are partitioned with OCR into text, tables and images; a vision model describes each; retrieval runs vector search and BM25 in parallel and merges the two ranked lists with Reciprocal Rank Fusion."><g font-family="Instrument Sans, sans-serif"><rect x="140" y="8" width="284" height="44" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="282.0" y="34.5" text-anchor="middle" font-size="12.5" fill="#11132B">PDF pages</text><path d="M282 52 V76" stroke="#C7C7CC" fill="none"/><rect x="116" y="76" width="332" height="48" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="282.0" y="98.0" text-anchor="middle" font-size="12.5" fill="#11132B">Partition at high resolution</text><text x="282.0" y="115.0" text-anchor="middle" font-size="11" fill="#5A5F7D">unstructured + Tesseract OCR</text><path d="M282 124 V148 M64 148 H500 M64 148 V172 M282 148 V172 M500 148 V172" stroke="#C7C7CC" fill="none"/><rect x="8" y="172" width="172" height="40" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="94.0" y="196.5" text-anchor="middle" font-size="12.5" fill="#11132B">Text</text><rect x="196" y="172" width="172" height="40" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="282.0" y="196.5" text-anchor="middle" font-size="12.5" fill="#11132B">Tables</text><rect x="384" y="172" width="172" height="40" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="470.0" y="196.5" text-anchor="middle" font-size="12.5" fill="#11132B">Images</text><path d="M94 212 V236 H282 M282 212 V236 M470 212 V236 H282 M282 236 V260" stroke="#C7C7CC" fill="none"/><rect x="116" y="260" width="332" height="48" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="282.0" y="282.0" text-anchor="middle" font-size="12.5" fill="#11132B">Describe with a vision model</text><text x="282.0" y="299.0" text-anchor="middle" font-size="11" fill="#5A5F7D">llama3.2-vision summarises each chunk</text><path d="M282 308 V332 M90 332 H474 M90 332 V356 M474 332 V356" stroke="#C7C7CC" fill="none"/><rect x="8" y="356" width="164" height="44" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="90.0" y="382.5" text-anchor="middle" font-size="12.5" fill="#11132B">Vector search</text><rect x="392" y="356" width="164" height="44" fill="#fff" stroke="#D6DAEE" rx="4"/><text x="474.0" y="382.5" text-anchor="middle" font-size="12.5" fill="#11132B">BM25 keywords</text><path d="M90 400 V424 H282 M474 400 V424 H282 M282 424 V448" stroke="#C7C7CC" fill="none"/><rect x="166" y="448" width="232" height="46" fill="#fff" stroke="#11132B" rx="4"/><text x="282.0" y="475.5" text-anchor="middle" font-size="12.5" fill="#11132B">Merge with RRF</text></g></svg></div>
       </div>
     </article>
 
@@ -336,13 +335,13 @@
       <article class="cert">
         <p class="cert-issuer">Amazon Web Services</p>
         <h3>Solutions Architect, Associate</h3>
-        <p class="cert-meta">SAA-C03 &middot; issued July 2025 &middot; valid to July 2028</p>
+        <p class="cert-meta">SAA-C03, issued July 2025, valid to July 2028</p>
         <p class="cert-id">Credential AWS05277266</p>
       </article>
       <article class="cert">
         <p class="cert-issuer">Oracle</p>
         <h3>Java SE 8 Programmer I</h3>
-        <p class="cert-meta">1Z0-808 &middot; issued December 2022</p>
+        <p class="cert-meta">1Z0-808, issued December 2022</p>
         <p class="cert-id">Credential 40176023</p>
       </article>
     </div>
@@ -371,7 +370,7 @@
   <div class="closer-bg" aria-hidden="true"><i></i></div>
   <div class="wrap">
   <h2 class="reveal">Open to data analyst, data science and data engineering roles.</h2>
-  <p class="lede">Based in the Dallas–Fort Worth metroplex, and open to relocation. Email reaches me fastest.</p>
+  <p class="lede">Based in the Dallas-Fort Worth metroplex, and open to relocation. Email reaches me fastest.</p>
   <p class="links">
     <a href="mailto:yogeshmeka.99@gmail.com" class="is-key">yogeshmeka.99@gmail.com</a>
     <a href="https://www.linkedin.com/in/yogeshmeka" target="_blank" rel="noopener">LinkedIn</a>
@@ -384,7 +383,7 @@
 </main>
 
 <footer class="foot wrap">
-  <span>Yogesh Meka, Dallas–Fort Worth, Texas</span>
+  <span>Yogesh Meka, Dallas-Fort Worth, Texas</span>
   <span>Every chart here is output from the project it sits beside.</span>
 </footer>
 
