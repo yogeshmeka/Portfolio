@@ -88,7 +88,7 @@
     set(S.crit, "done");
 
     ro.innerHTML =
-      '<div><dt>Query terms, after stopwords and stemming</dt><dd>' + (kept || "&mdash;") + " " + drop + "</dd></div>" +
+      '<div><dt>Query terms, after stopwords and stemming</dt><dd>' + (kept || "none") + " " + drop + "</dd></div>" +
       "<div><dt>Passages scored</dt><dd>" + ix.N + " in " + ms.toFixed(1) + " ms</dd></div>" +
       "<div><dt>Top score after rerank</dt><dd>" + best.toFixed(2) + "</dd></div>";
     ro.hidden = false;
